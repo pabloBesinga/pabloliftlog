@@ -98,7 +98,7 @@ const C = {
   dangerSoft: "#2A1D18",
 };
 
-// ============================ PLAN DATA (v8.5 PPLUL + Run — 12 Nov 2026 · scan data 29 Sep) ============================
+// ============================ PLAN DATA (v8.6 PPLUL + long-term Run — 16 Nov 2026) ============================
 
 const RUN_DAY_INDEXES = []; // v8: no scheduled runs (race off) — use the Run day toggle manually if you do a long run
 const LEGACY_DAY_NAMES = { UpperA: "Upper A", LowerA: "Lower A", UpperB: "Upper B", LowerB: "Lower B" }; // pre-v8 sessions
@@ -357,61 +357,84 @@ const DAYS = {
 
 // v8.3 — 5K sub-30 plan. Runs sit on top of PPLUL: Mon key (after Push), Thu easy, Sun long & slow.
 const RUN_START = "2026-11-09"; // Monday of Week 1
-const RUN_GOAL = { label: "5K under 30:00", date: "2027-05-09", pace: "6:00/km" };
+const RUN_GOAL = { label: "5K under 33:00", date: "2027-05-09", pace: "6:36/km" };
+const RUN_STRETCH = { label: "5K under 30:00", pace: "6:00/km" };
 const RUN_BASELINE = { date: "2026-11-05", km: 3.28, time: "40:50", pace: "12:27/km", note: "run/walk" };
 const EASY_BASELINE = { date: "2026-11-12", km: 5.16, time: "1:01:52", pace: "11:59/km", hr: 133 };
 const RUN_SLOTS = [
-  { key: "mon", dow: 1, label: "MONDAY", tag: "Key", color: "amber" },
-  { key: "thu", dow: 4, label: "THURSDAY", tag: "Easy", color: "blue" },
-  { key: "sun", dow: 0, label: "SUNDAY", tag: "Long & slow", color: "green" },
+  { key: "mon", dow: 1, label: "MONDAY", tag: "Recovery", color: "blue", km: "monKm" },
+  { key: "tue", dow: 2, label: "TUESDAY", tag: "Key", color: "amber", km: "tueKm" },
+  { key: "thu", dow: 4, label: "THURSDAY", tag: "Easy", color: "blue", km: "thuKm" },
+  { key: "sun", dow: 0, label: "SUNDAY", tag: "Long & slow", color: "green", km: "sunKm" },
 ];
 const RUN_PHASES = {
-  1: { name: "Base", note: "Mon: short controlled reps (6:30–7:00/km). Thu/Sun: easy by distance, HR under 150, walk breaks OK. Long run 6–9 km." },
-  2: { name: "Build", note: "Mon reps get longer. Long run builds to 11 km with fewer walk breaks. HR under 150." },
-  3: { name: "Get faster", note: "Monday becomes race-pace intervals. Thu and Sun stay easy." },
-  4: { name: "Race-specific", note: "Longer race-pace reps, then taper into the attempt." },
+  1: { name: "Base", weeks: "Wk 1–6", note: "Easy volume up to ~30 km. Tuesday reps short and controlled at 6:30–7:00/km." },
+  2: { name: "Build", weeks: "Wk 7–12", note: "Hold ~30 km. Tuesday reps get longer. Time trial #1 at the end." },
+  3: { name: "Speed", weeks: "Wk 13–20", note: "Tuesday reps at or a bit faster than goal pace (6:15–6:35). Time trial #2." },
+  4: { name: "Goal block", weeks: "Wk 21–26", note: "Longer reps at 6:30–6:35, then taper into the 9 May goal run." },
 };
 const RUN_WEEKS = [
-  { wk: 1, ph: 1, mon: "8 × 1 min @ 6:30–7:00/km, 2 min walk between", thu: "4–5 km easy", sun: "7 km long & slow (walk breaks OK)", note: "Thu baseline (12 Nov): 5.16 km · 1:01:52 · HR 133 — perfect easy effort. Sun 7 km: go early, bring water." },
-  { wk: 2, ph: 1, mon: "8 × 1 min @ 6:30–7:00/km, 2 min walk", thu: "4.5 km easy", sun: "7.5 km long & slow (walk breaks OK)", note: "Long run grows ~0.5–1 km a week." },
-  { wk: 3, ph: 1, mon: "10 × 1 min @ 6:30–7:00/km, 1:30 walk", thu: "5 km easy", sun: "8 km long & slow (walk breaks OK)" },
-  { wk: 4, ph: 1, mon: "6 × 1 min @ 6:30–7:00/km, 2 min walk", thu: "4 km easy", sun: "6 km long & slow (walk breaks OK)", note: "Lighter week. Let your shins and calves catch up.", light: true },
-  { wk: 5, ph: 1, mon: "6 × 2 min @ 6:45–7:00/km, 2 min walk", thu: "5 km easy", sun: "8.5 km long & slow (walk breaks OK)" },
-  { wk: 6, ph: 1, mon: "5 × 3 min @ ~7:00/km, 2 min walk", thu: "5.5 km easy", sun: "9 km long & slow (walk breaks OK)", note: "Long run hits 9 km." },
-  { wk: 7, ph: 2, mon: "4 × 4 min @ ~7:00/km, 2 min walk", thu: "5.5 km easy", sun: "10 km long & slow (walk breaks OK)", note: "Christmas week — any order is fine. First 10 km." },
-  { wk: 8, ph: 2, mon: "6 × 1 min @ 6:30–7:00/km, 2 min walk", thu: "4 km easy", sun: "7 km long & slow (walk breaks OK)", note: "New Year week. Lighter.", light: true },
-  { wk: 9, ph: 2, mon: "5 × 3 min @ ~6:45/km, 2 min walk", thu: "6 km easy", sun: "10 km long & slow (walk breaks OK)", note: "Try Thursday with fewer walk breaks. Long run back to 10 km." },
-  { wk: 10, ph: 2, mon: "6 × 2 min @ ~6:30/km, 2 min walk", thu: "6 km easy", sun: "10.5 km long & slow (walk breaks OK)" },
-  { wk: 11, ph: 2, mon: "4 × 4 min @ ~6:45/km, 2 min walk", thu: "6 km easy", sun: "11 km long & slow (walk breaks OK)", note: "Longest run before time trial #1." },
-  { wk: 12, ph: 2, mon: "15 min easy + 4 strides", thu: "4 km easy", sun: "5K TIME TRIAL #1", note: "Benchmark. Run/walk allowed. Expect ~35–38 min. Log it.", tt: true },
-  { wk: 13, ph: 3, mon: "6 × 400 m @ 6:00/km, 2 min walk between", thu: "6 km easy", sun: "10 km long & slow (walk breaks OK)", note: "400 m at 6:00/km = 2:24. This is race pace — learn how it feels." },
-  { wk: 14, ph: 3, mon: "8 × 400 m @ 6:00/km, 2 min walk", thu: "6 km easy", sun: "11 km long & slow (walk breaks OK)" },
-  { wk: 15, ph: 3, mon: "5 × 600 m @ 6:00/km, 2 min walk", thu: "6.5 km easy", sun: "12 km long & slow (walk breaks OK)", note: "600 m = 3:36. Long run tops out at 12 km — that is enough for a 5K." },
-  { wk: 16, ph: 3, mon: "20 min + 6 strides", thu: "5 km easy", sun: "8 km long & slow (walk breaks OK)", note: "Lighter week. Recover.", light: true },
-  { wk: 17, ph: 3, mon: "4 × 800 m @ 6:00/km, 2 min walk", thu: "6.5 km easy", sun: "12 km long & slow (walk breaks OK)", note: "800 m = 4:48." },
-  { wk: 18, ph: 3, mon: "3 × 1 km @ 6:05/km, 2 min walk", thu: "7 km easy", sun: "12 km long & slow (walk breaks OK)" },
-  { wk: 19, ph: 3, mon: "2 × 8 min @ 6:30/km, 2 min walk", thu: "7 km easy", sun: "12 km long & slow (walk breaks OK)", note: "Tempo: comfortably hard, a few words at a time." },
-  { wk: 20, ph: 3, mon: "20 min + 4 strides", thu: "4 km easy", sun: "5K TIME TRIAL #2", note: "Run it continuously. On track if 32:30 or faster.", tt: true },
-  { wk: 21, ph: 4, mon: "4 × 1 km @ 6:00/km, 90 s walk", thu: "7 km easy", sun: "12 km long & slow (walk breaks OK)" },
-  { wk: 22, ph: 4, mon: "3 × 1.5 km @ 6:00/km, 2 min walk", thu: "7 km easy", sun: "12 km long & slow (walk breaks OK)", note: "1.5 km = 9:00." },
-  { wk: 23, ph: 4, mon: "20 min tempo @ 6:15/km", thu: "7 km easy", sun: "12 km long & slow (walk breaks OK)", note: "Longest steady effort of the plan." },
-  { wk: 24, ph: 4, mon: "5 × 400 m @ 5:45/km, 2 min walk", thu: "5 km easy", sun: "9 km long & slow (walk breaks OK)", note: "Lighter week. Sharp, not tired.", light: true },
-  { wk: 25, ph: 4, mon: "2 × 2 km @ 5:55/km, 2 min walk", thu: "6 km easy", sun: "10 km long & slow (walk breaks OK)", note: "Last hard session. 2 km = 11:50." },
-  { wk: 26, ph: 4, mon: "4 × 400 m @ 5:50/km, 2 min walk", thu: "4 km easy + 4 strides", sun: "5K SUB-30 ATTEMPT", note: "Taper. Start at 6:00/km, not faster. Speed up only after 4 km.", tt: true },
+  { wk: 1, ph: 1, mon: "Done: intervals Mon 9 Nov (old slot)", monKm: 3.9, tue: "—", tueKm: 0, thu: "Done: 5.16 km easy", thuKm: 5.16, sun: "Done: 14.85 km long", sunKm: 14.85, note: "First week back. 15 km long run done at HR 135." },
+  { wk: 2, ph: 1, mon: "Done: intervals Mon 16 Nov (old slot)", monKm: 2.8, tue: "No session — intervals already done Monday", tueKm: 0, thu: "6 km easy", thuKm: 6, sun: "10 km long & slow (walk breaks OK)", sunKm: 10, note: "Switch-over week. From next week: Mon recovery, Tue intervals." },
+  { wk: 3, ph: 1, mon: "3 km recovery jog", monKm: 3, tue: "8 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "11 km long & slow (walk breaks OK)", sunKm: 11, note: "HR-140 check #1 = your baseline. Log only the 3 km part, as 'HR-140 check'." },
+  { wk: 4, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4, thu: "5 km easy", thuKm: 5, sun: "9 km long & slow (walk breaks OK)", sunKm: 9, note: "Lighter week.", light: true },
+  { wk: 5, ph: 1, mon: "4 km recovery jog", monKm: 4, tue: "6 × 2 min @ 6:30–6:45/km, 2 min walk", tueKm: 5, thu: "7 km easy", thuKm: 7, sun: "12 km long & slow (walk breaks OK)", sunKm: 12 },
+  { wk: 6, ph: 1, mon: "4 km recovery jog", monKm: 4, tue: "5 × 3 min @ 6:45/km, 2 min walk", tueKm: 5.5, thu: "7 km easy", thuKm: 7, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "First ~30 km week." },
+  { wk: 7, ph: 2, mon: "4 km recovery jog", monKm: 4, tue: "4 × 4 min @ 6:45/km, 2 min walk", tueKm: 6, thu: "7 km easy", thuKm: 7, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "Christmas week — any order is fine." },
+  { wk: 8, ph: 2, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30/km, 2 min walk", tueKm: 4, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "10 km long & slow (walk breaks OK)", sunKm: 10, note: "Lighter week (New Year). HR-140 check #2.", light: true },
+  { wk: 9, ph: 2, mon: "4 km recovery jog", monKm: 4, tue: "6 × 3 min @ 6:30–6:45/km, 2 min walk", tueKm: 6, thu: "8 km easy", thuKm: 8, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "Thursday: try it with no walk breaks." },
+  { wk: 10, ph: 2, mon: "4 km recovery jog", monKm: 4, tue: "5 × 4 min @ 6:45/km, 2 min walk", tueKm: 6.5, thu: "7 km easy", thuKm: 7, sun: "13 km long & slow (walk breaks OK)", sunKm: 13 },
+  { wk: 11, ph: 2, mon: "4 km recovery jog", monKm: 4, tue: "3 × 6 min @ 6:50/km, 2 min walk", tueKm: 6.5, thu: "7 km easy", thuKm: 7, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "Longest run of Block 1." },
+  { wk: 12, ph: 2, mon: "3 km recovery jog", monKm: 3, tue: "15 min easy + 4 × 15 s strides", tueKm: 3.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "5K TIME TRIAL #1", sunKm: 7, note: "HR-140 check #3. Time trial: on track if under 36:00.", tt: true },
+  { wk: 13, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "8 × 400 m @ 6:15–6:30/km, 2 min walk", tueKm: 5.5, thu: "7 km easy", thuKm: 7, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "400 m @ 6:30 = 2:36. A bit faster than goal pace on purpose." },
+  { wk: 14, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "6 × 600 m @ 6:20–6:30/km, 2 min walk", tueKm: 6, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "600 m @ 6:30 = 3:54." },
+  { wk: 15, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "5 × 800 m @ 6:30/km, 2 min walk", tueKm: 6, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "800 m @ 6:30 = 5:12." },
+  { wk: 16, ph: 3, mon: "Rest (or walk)", monKm: 0, tue: "6 × 400 m @ 6:15/km, 2 min walk", tueKm: 4.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "10 km long & slow (walk breaks OK)", sunKm: 10, note: "Lighter week. HR-140 check #4.", light: true },
+  { wk: 17, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "4 × 1 km @ 6:35/km, 2 min walk", tueKm: 6.5, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "1 km @ 6:35 = goal pace." },
+  { wk: 18, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "2 × 10 min tempo @ 7:00/km, 3 min walk", tueKm: 6.5, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "Tempo: comfortably hard, short phrases only." },
+  { wk: 19, ph: 3, mon: "4 km recovery jog", monKm: 4, tue: "3 × 1.5 km @ 6:35/km, 2 min walk", tueKm: 7, thu: "8 km easy", thuKm: 8, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "1.5 km @ 6:35 = 9:53." },
+  { wk: 20, ph: 3, mon: "3 km recovery jog", monKm: 3, tue: "15 min easy + 4 × 15 s strides", tueKm: 3.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "5K TIME TRIAL #2", sunKm: 7, note: "HR-140 check #5. On track if under 34:00. Under 32:30 → go for sub-30 on 9 May.", tt: true },
+  { wk: 21, ph: 4, mon: "4 km recovery jog", monKm: 4, tue: "5 × 1 km @ 6:30/km, 90 s walk", tueKm: 7, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14 },
+  { wk: 22, ph: 4, mon: "4 km recovery jog", monKm: 4, tue: "3 × 2 km @ 6:35/km, 2 min walk", tueKm: 8, thu: "8 km easy", thuKm: 8, sun: "13 km long & slow (walk breaks OK)", sunKm: 13, note: "2 km @ 6:35 = 13:10." },
+  { wk: 23, ph: 4, mon: "4 km recovery jog", monKm: 4, tue: "25 min tempo @ 6:50/km", tueKm: 6.5, thu: "8 km easy", thuKm: 8, sun: "14 km long & slow (walk breaks OK)", sunKm: 14, note: "Longest steady effort of Block 1." },
+  { wk: 24, ph: 4, mon: "Rest (or walk)", monKm: 0, tue: "6 × 400 m @ 6:10/km, 2 min walk", tueKm: 4.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "10 km long & slow (walk breaks OK)", sunKm: 10, note: "Lighter week. HR-140 check #6.", light: true },
+  { wk: 25, ph: 4, mon: "4 km recovery jog", monKm: 4, tue: "2 × 2.5 km @ 6:35/km, 3 min walk", tueKm: 7.5, thu: "7 km easy", thuKm: 7, sun: "11 km long & slow (walk breaks OK)", sunKm: 11, note: "Last hard session." },
+  { wk: 26, ph: 4, mon: "3 km recovery jog", monKm: 3, tue: "4 × 400 m @ 6:20/km, 2 min walk", tueKm: 4, thu: "4 km easy + 4 strides", thuKm: 4, sun: "5K GOAL RUN — sub-33", sunKm: 7, note: "Taper. Start at 6:36/km; speed up only after 4 km.", tt: true },
+];
+const weekKm = (w) => Math.round(((w.monKm || 0) + (w.tueKm || 0) + (w.thuKm || 0) + (w.sunKm || 0)) * 10) / 10;
+const RUN_ROADMAP = [
+  { block: "Block 1", when: "Nov 2026 – May 2027", goal: "5K under 33:00 (stretch: sub-30)", detail: "4 runs/week, build to ~30 km. Tuesday intervals 6:30–7:00 → goal pace 6:36. Time trials end of Jan and Mar, goal run 9 May." },
+  { block: "Block 2", when: "May – Oct 2027", goal: "5K under 30:00", detail: "30–35 km/week. Tuesday reps move to 6:00 → 5:50/km. 5K time trial every 6–8 weeks. Likely sub-30 window: Aug–Nov 2027. Detailed weeks get built in May from your Block 1 results." },
+  { block: "Block 3", when: "Nov 2027 onward", goal: "~25:00 5K · easy pace ~6:30/km", detail: "35–45 km/week, maybe a 5th run or a 10K. A 6:30 easy pace typically takes 2–3+ years of steady running." },
+];
+const HR140_TARGETS = [
+  ["Late Nov 2026", "baseline (~9:30–10:00)"],
+  ["Feb 2027", "~9:00"],
+  ["May 2027", "~8:30"],
+  ["Oct 2027", "~8:00"],
+  ["Late 2028", "~7:15"],
+  ["2029+", "~6:30"],
+];
+const RUN_CHECKPOINTS = [
+  ["Sun 31 Jan 2027", "5K time trial #1", "under 36:00"],
+  ["Sun 28 Mar 2027", "5K time trial #2", "under 34:00 (≤32:30 → aim sub-30 in May)"],
+  ["Sun 9 May 2027", "5K goal run", "under 33:00 (stretch sub-30)"],
+  ["Aug–Nov 2027", "Sub-30 window (Block 2)", "under 30:00"],
 ];
 const RUN_RULES = [
-  ["Every run", "5 min brisk walk before, 5 min walk after. Not counted in the session times."],
-  ["Easy means easy", "Thursday and Sunday: HR under 150, every time. Full sentences. Jog bits ~9:30–10:30/km; with walk breaks ~12:00/km overall is normal right now. Your 12 Nov run (HR 133, max 152) is the template."],
-  ["Long run limits", "Sunday grows ~0.5–1 km a week, every 4th week lighter, tops out at 12 km. Cut it short (at 5–6 km early on) if you get shin/calf pain or HR won't drop under 150 even walking. Go early or after 5 PM, bring water."],
-  ["Monday is the one hard day", "Intervals every Monday. Weeks 1–12: reps at 6:30–7:00/km, hard but controlled — never faster than 6:00/km. 6:00/km work starts Week 13. Can't hit the pace? Run it hard-but-controlled and repeat the week."],
-  ["Thu & Sun: HR under 150", "Every time, no exceptions. The faster your Mondays get, the more the slow days matter — they're what lets you recover for the next one."],
-  ["Sore-shin swap", "Shins or calves sore on Monday morning → that Monday becomes an easy run instead."],
-  ["Repeat, don't skip", "If a week feels too hard, do it again. Skipping ahead is how beginners get shin splints."],
+  ["Every run", "5 min brisk walk before, 5 min walk after. Not counted in the distances."],
+  ["Tuesday is the one hard day", "Intervals after Pull. 10 min warm-up, last 3–5 min jogging. Weeks 1–12: reps at 6:30–7:00/km, HR topping out ~170 — never faster than 6:00/km. Set a COROS pace alert so the watch polices it."],
+  ["Monday = recovery", "Short, slow jog after Push, HR under 140. Optional. Legs heavy or sore from Sunday → walk it or skip it."],
+  ["Easy means easy", "Thursday and Sunday: HR under 150 (aim 130–145). Full sentences. Walk breaks are fine."],
+  ["Weekly km cap", "Stay within ~10% of the week's planned km. More is not better — a 15 km Sunday followed by hard reps on Monday is exactly the combo to avoid."],
+  ["Long run limits", "Sunday ≤ ~40% of the week, max 14 km in Block 1, every 4th week lighter. Cut it short if you get shin/calf pain or HR won't drop under 150 even walking. Go early, bring water."],
+  ["Wednesday legs", "If Tuesday's reps were hard, lift ~10% lighter on Wednesday."],
+  ["HR-140 check", "About every 4 weeks on a Thursday: same flat route, early morning, 3 km continuous at HR ~140. That pace is your progress number — log just the 3 km part as 'HR-140 check'."],
   ["Pain rule", "Soreness is fine. Sharp or one-sided pain in shin, knee, foot or Achilles, or pain that worsens while running → stop, walk home, 2–3 days off running (lifting is fine), restart at the previous week."],
-  ["Lifting comes first", "Run Monday after Push, or at a separate time. If Wed or Sat leg lifts drop two sessions in a row, make that week's Sunday run a walk."],
+  ["Repeat, don't skip", "If a week feels too hard, do it again. Skipping ahead is how runners get hurt."],
   ["Heat & steps", "Run early or after 5 PM. Bring water on anything over 30 min. Runs count toward your 10k steps."],
 ];
-const RUN_SESSION_TYPES = ["Key (Mon)", "Easy (Thu)", "Long (Sun)", "Time trial", "Extra"];
+const RUN_SESSION_TYPES = ["Recovery (Mon)", "Key (Tue)", "Easy (Thu)", "Long (Sun)", "HR-140 check", "Time trial", "Key (Mon)", "Extra"];
 
 // ---- Speed guide (v8.3.1) — HR is the main guide, pace is a rough hint. Zones from COROS, max HR 193. ----
 const RUN_HR_MAX = 193;
@@ -435,26 +458,35 @@ const SPEED_GUIDE = {
   long: { name: "Long & slow", color: "green", hr: "Under 150 (aim 130–145)", zone: "Fat Burn → low Aerobic",
     pace: (ph) => "jog " + EASY_PACE_BY_PHASE[ph] + "/km · walk breaks OK", feel: "Same as easy — even slower is fine. Time on feet is the point, not speed.",
     cue: "HR creeps up late in the run (heat) — that's normal. Slow down to keep it under ~150." },
+  recovery: { name: "Recovery jog", color: "blue", hr: "Under 140", zone: "Fat Burn",
+    pace: (ph) => "slower than Thursday · jog " + EASY_PACE_BY_PHASE[ph] + "/km or slower", feel: "A shake-out. Should leave your legs feeling better than when you started.",
+    cue: "Optional. Legs heavy or sore from Sunday → walk it or skip it." },
+  hrcheck: { name: "HR-140 check", color: "amber", hr: "Hold ~138–142 for the 3 km", zone: "Aerobic",
+    pace: () => "Whatever pace gives HR 140 — that pace IS the result", feel: "Steady, continuous running, no walk breaks in the 3 km part.",
+    cue: "Same flat route, early morning, every time. Log only the 3 km part, session type 'HR-140 check'." },
   strides: { name: "Strides", color: "amber", hr: "Ignore HR (too short)", zone: "—",
     pace: () => "~5:30–6:00/km feel", feel: "Fast and smooth, ~80% effort. Relaxed face, quick feet. Not a sprint.",
     cue: "Do them at the END of the easy run. Walk back fully between each one." },
   intervals: { name: "Intervals", color: "amber", hr: "Climbs to 155–174 by the last reps", zone: "Threshold",
-    pace: (ph, wk) => wk <= 12 ? "6:30–7:00/km (as written) — never faster than 6:00" : "The pace written in the session", feel: "Hard but controlled. You can say a few words, not a sentence. Last rep should feel like you had one more in you.",
+    pace: (ph, wk) => wk <= 12 ? "6:30–7:00/km (as written) — never faster than 6:00" : "As written (6:10–6:35) — 6:00 only if TT #2 says sub-30", feel: "Hard but controlled. You can say a few words, not a sentence. Last rep should feel like you had one more in you.",
     cue: "Watch PACE, not HR — HR lags on short reps. Weeks 1–12: never faster than 6:00/km (today's 178 peak was too hot — aim to top out ~170). Walk recoveries fully. Warm up with 10 min walk/jog first." },
   tempo: { name: "Tempo", color: "amber", hr: "~155–170 bpm", zone: "Threshold",
     pace: () => "The pace written in the session (6:15–6:30/km)", feel: "Comfortably hard. Short phrases only. Steady the whole way — not getting faster.",
     cue: "First 2 min will feel easy — don't speed up. If HR goes over 172, ease off a bit." },
   timetrial: { name: "Time trial / race", color: "danger", hr: "Ignore until the last km", zone: "Threshold → Anaerobic",
-    pace: (ph, wk) => wk >= 26 ? "6:00/km from the start" : wk >= 20 ? "~6:30/km first 2 km, then push" : "Start at your easy-run effort, push the last 2 km",
+    pace: (ph, wk) => wk >= 26 ? "6:36/km from the start (sub-33 pace)" : wk >= 20 ? "~6:50 for the first 2 km, then push" : "~7:15 for the first 2 km, then push",
     feel: "Even first half, then hang on. The last 1 km is where you empty the tank.",
     cue: "Starting too fast is the #1 mistake. First km should feel almost too easy." },
 };
 function sessionKinds(text, slotKey) { // what a session's text asks for → guide keys
   const t = String(text || "");
-  if (/TRIAL|ATTEMPT/.test(t)) return ["timetrial"];
-  if (/tempo/i.test(t) || /×\s*8 min @/.test(t)) return ["tempo"];
-  if (/\d\s*(m|km|min) @/.test(t)) return ["intervals"];
-  const base = /walk/.test(t) && /(run|jog)/.test(t) ? "runwalk" : slotKey === "sun" ? "long" : "easy";
+  if (/^(Done|No session|—)/.test(t)) return [];
+  if (/TRIAL|ATTEMPT|GOAL RUN/.test(t)) return ["timetrial"];
+  if (/HR-140 CHECK/.test(t)) return ["hrcheck"];
+  if (/tempo/i.test(t)) return ["tempo"];
+  if (/(\d\s*(m|km|min)|\d:\d\d) @/.test(t)) return ["intervals"];
+  if (slotKey === "mon" && /^Rest/.test(t)) return [];
+  const base = slotKey === "sun" ? "long" : slotKey === "mon" ? "recovery" : "easy";
   return /strides/.test(t) ? [base, "strides"] : [base];
 }
 function resolveSessionText(week, slotKey) { // "Same as Monday" / "Repeat Week 3" → the real session
@@ -464,11 +496,12 @@ function resolveSessionText(week, slotKey) { // "Same as Monday" / "Repeat Week 
   if (m) { const w = RUN_WEEKS.find((x) => x.wk === Number(m[1])); if (w) return resolveSessionText(w, slotKey); }
   return t;
 }
-const EASY_TYPES = ["Easy (Thu)", "Long (Sun)"];
-// Full week: lifting + runs (getDay order handled in WeekStrip)
+const EASY_TYPES = ["Easy (Thu)", "Long (Sun)", "Recovery (Mon)"];
+const EASY_CAP = { "Recovery (Mon)": 140, "Easy (Thu)": 150, "Long (Sun)": 150 };
+// Full week: lifting + runs
 const WEEK_PLAN = [
   { dow: 1, d: "Mon", lift: "Push", run: "mon" },
-  { dow: 2, d: "Tue", lift: "Pull", run: null },
+  { dow: 2, d: "Tue", lift: "Pull", run: "tue" },
   { dow: 3, d: "Wed", lift: "Legs", run: null },
   { dow: 4, d: "Thu", lift: null, run: "thu" },
   { dow: 5, d: "Fri", lift: "Upper", run: null },
@@ -506,7 +539,60 @@ const PROGRESSION_RULES = [
   "You're in a deficit, so recovery is taxed. Reps drop two sessions running on the same weight → hold the weight. Two weeks running → deload 10% for one week.",
 ];
 
-const STOP_RULE = "STOP RULE: if your gait changes, your left side feels heavy or numb, your vision changes, or you get an unusual headache — stop the session. That's a medical signal, not a toughness test. Heat and hard exertion are the two conditions most likely to surface a problem, and running in Laguna heat has both. Get your doctor's OK for the running plan before the faster Monday sessions start (Week 13, Feb 2027).";
+// ---- Strava sync (v8.7) ----
+// Credentials + tokens live only in this device's localStorage under a key OUTSIDE the
+// "liftlog:" prefix, so they never end up in exported backup files or the GitHub repo.
+const STRAVA_KEY = "liftlog-strava";
+const STRAVA_RUN_TYPES = ["Run", "TrailRun", "VirtualRun"];
+function stravaLoad() { try { return JSON.parse(localStorage.getItem(STRAVA_KEY) || "{}"); } catch (e) { return {}; } }
+function stravaSave(obj) { try { localStorage.setItem(STRAVA_KEY, JSON.stringify(obj)); } catch (e) {} }
+function stravaRedirectUri() { return window.location.origin + window.location.pathname; }
+async function stravaTokenRequest(params) {
+  const body = new URLSearchParams(params);
+  const res = await fetch("https://www.strava.com/oauth/token", { method: "POST", body });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error(data.message || `Strava login failed (${res.status})`);
+  return data;
+}
+async function stravaExchangeCode(code) {
+  const s = stravaLoad();
+  if (!s.clientId || !s.clientSecret) throw new Error("Enter your Strava Client ID and Secret first.");
+  const t = await stravaTokenRequest({ client_id: s.clientId, client_secret: s.clientSecret, code: code.trim(), grant_type: "authorization_code" });
+  stravaSave({ ...s, accessToken: t.access_token, refreshToken: t.refresh_token, expiresAt: t.expires_at,
+    athlete: t.athlete ? `${t.athlete.firstname || ""} ${t.athlete.lastname || ""}`.trim() : s.athlete });
+}
+async function stravaAccessToken() {
+  const s = stravaLoad();
+  if (!s.refreshToken) throw new Error("Strava isn't connected.");
+  if (s.accessToken && s.expiresAt && s.expiresAt * 1000 > Date.now() + 120000) return s.accessToken;
+  const t = await stravaTokenRequest({ client_id: s.clientId, client_secret: s.clientSecret, refresh_token: s.refreshToken, grant_type: "refresh_token" });
+  stravaSave({ ...s, accessToken: t.access_token, refreshToken: t.refresh_token || s.refreshToken, expiresAt: t.expires_at });
+  return t.access_token;
+}
+async function stravaFetchRuns(afterEpoch) {
+  const token = await stravaAccessToken();
+  const out = [];
+  for (let page = 1; page <= 5; page++) {
+    const res = await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${afterEpoch}&per_page=100&page=${page}`,
+      { headers: { Authorization: `Bearer ${token}` } });
+    if (res.status === 401) { const s = stravaLoad(); stravaSave({ ...s, accessToken: null, expiresAt: 0 }); throw new Error("Strava session expired — tap Sync again."); }
+    if (!res.ok) throw new Error(`Strava error ${res.status}`);
+    const arr = await res.json();
+    out.push(...arr);
+    if (arr.length < 100) break;
+  }
+  return out.filter((a) => STRAVA_RUN_TYPES.includes(a.sport_type || a.type) && (a.distance || 0) >= 500);
+}
+function stravaGuessType(a, fallbackFn) {
+  const n = String(a.name || "");
+  if (/time\s*trial|\bTT\b/i.test(n) || a.workout_type === 1) return "Time trial";
+  if (/hr.?140/i.test(n)) return "HR-140 check";
+  const date = String(a.start_date_local).slice(0, 10);
+  if (date < "2026-11-23" && new Date(date + "T00:00:00").getDay() === 1) return "Key (Mon)"; // old schedule: intervals were on Monday
+  return fallbackFn(date);
+}
+
+const STOP_RULE = "STOP RULE: if your gait changes, your left side feels heavy or numb, your vision changes, or you get an unusual headache — stop the session. That's a medical signal, not a toughness test. Heat and hard exertion are the two conditions most likely to surface a problem, and running in Laguna heat has both. Get your doctor's OK for the running plan before the faster Tuesday sessions start (Week 13, Feb 2027).";
 
 // ============================ HELPERS ============================
 
@@ -623,6 +709,7 @@ function LiftLog() {
   const [openRunWeek, setOpenRunWeek] = useState(null);
   const [showRunRules, setShowRunRules] = useState(false);
   const [showSpeedGuide, setShowSpeedGuide] = useState(false);
+  const [showRoadmap, setShowRoadmap] = useState(false);
   const [runs, setRuns] = useState([]);
   const [runForm, setRunForm] = useState(() => ({ date: todayISO(), type: "", km: "", time: "", hr: "", rpe: "", notes: "" }));
   const [savingRun, setSavingRun] = useState(false);
@@ -757,7 +844,7 @@ function LiftLog() {
 
   const defaultRunType = (iso) => {
     const dow = new Date(iso + "T00:00:00").getDay();
-    return dow === 1 ? "Key (Mon)" : dow === 4 ? "Easy (Thu)" : dow === 0 ? "Long (Sun)" : "Extra";
+    return dow === 1 ? "Recovery (Mon)" : dow === 2 ? "Key (Tue)" : dow === 4 ? "Easy (Thu)" : dow === 0 ? "Long (Sun)" : "Extra";
   };
 
   const saveRun = async () => {
@@ -780,6 +867,99 @@ function LiftLog() {
       setRunMsg(`Saved · ${entry.km} km · ${fmtDuration(secs)} · ${fmtPace(secs, entry.km)}`);
     } catch (e) { setError("Couldn't save that run."); }
     finally { setSavingRun(false); }
+  };
+
+  const [strava, setStrava] = useState(() => stravaLoad());
+  const [stravaBusy, setStravaBusy] = useState(false);
+  const [stravaMsg, setStravaMsg] = useState("");
+  const [stravaCode, setStravaCode] = useState("");      // code shown when the redirect lands outside the home-screen app
+  const [pasteCode, setPasteCode] = useState("");
+  const [showStravaSetup, setShowStravaSetup] = useState(false);
+  const stravaConnected = !!strava.refreshToken;
+
+  const updateRunType = async (id, type) => {
+    const next = runs.map((r) => (r.id === id ? { ...r, type } : r));
+    await window.storage.set("run-log", JSON.stringify(next), false).catch(() => {});
+    setRuns(next);
+  };
+
+  const stravaLock = React.useRef(false);
+  const syncStrava = useCallback(async (silent) => {
+    if (!stravaLoad().refreshToken || stravaLock.current) return;
+    stravaLock.current = true;
+    setStravaBusy(true); if (!silent) setStravaMsg("");
+    try {
+      const s = stravaLoad();
+      const since = s.lastSync ? Math.floor(s.lastSync / 1000) - 3 * 86400 : Math.floor(new Date(RUN_START + "T00:00:00").getTime() / 1000);
+      const acts = await stravaFetchRuns(since);
+      let current = [];
+      try { const res = await window.storage.get("run-log", false); current = JSON.parse(res.value); } catch (e) { current = []; }
+      let added = 0, merged = 0;
+      acts.forEach((a, i) => {
+        const sid = String(a.id);
+        if (current.some((r) => r.stravaId === sid)) return;
+        const date = String(a.start_date_local).slice(0, 10);
+        const km = Math.round((a.distance / 1000) * 100) / 100;
+        const hr = a.average_heartrate ? Math.round(a.average_heartrate) : null;
+        // A run you already typed in by hand (same day, ~same distance) gets linked instead of duplicated.
+        const twin = current.find((r) => !r.stravaId && r.date === date && Math.abs((r.km || 0) - km) < 0.2);
+        if (twin) { twin.stravaId = sid; if (!twin.hr && hr) twin.hr = hr; merged++; return; }
+        current.push({ id: Date.now() + i, stravaId: sid, source: "strava", date, type: stravaGuessType(a, defaultRunType),
+          km, secs: a.elapsed_time || a.moving_time, hr, rpe: null, notes: "" });
+        added++;
+      });
+      current.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+      await window.storage.set("run-log", JSON.stringify(current), false);
+      setRuns(current);
+      const now = Date.now();
+      stravaSave({ ...stravaLoad(), lastSync: now });
+      setStrava(stravaLoad());
+      if (!silent || added || merged) setStravaMsg(added || merged ? `Strava: ${added} new run${added === 1 ? "" : "s"}${merged ? `, ${merged} linked` : ""}.` : "Strava: up to date.");
+    } catch (e) {
+      setStravaMsg(`⚠ ${e.message || "Strava sync failed."}`);
+    } finally { setStravaBusy(false); stravaLock.current = false; }
+  }, []);
+
+  // OAuth return: ?code=…&state=liftlog-strava
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const code = q.get("code"), state = q.get("state"), err = q.get("error");
+    if (state !== "liftlog-strava") return;
+    window.history.replaceState({}, "", stravaRedirectUri());
+    setView("run");
+    if (err) { setStravaMsg("⚠ Strava access was not granted."); return; }
+    if (!code) return;
+    if (!q.get("scope") || !/activity:read/.test(q.get("scope"))) { setStravaMsg("⚠ Tick the 'View data about your activities' box on Strava, then connect again."); return; }
+    if (!stravaLoad().clientSecret) { setStravaCode(code); return; } // landed in Safari instead of the home-screen app
+    (async () => {
+      try { setStravaBusy(true); await stravaExchangeCode(code); setStrava(stravaLoad()); setStravaMsg("Strava connected."); await syncStrava(false); }
+      catch (e) { setStravaMsg(`⚠ ${e.message}`); }
+      finally { setStravaBusy(false); }
+    })();
+  }, [syncStrava]);
+
+  // Auto-sync when the Run tab opens (at most every 10 min)
+  useEffect(() => {
+    if (view !== "run" || !stravaConnected) return;
+    const last = stravaLoad().lastSync || 0;
+    if (Date.now() - last > 10 * 60 * 1000) syncStrava(true);
+  }, [view, stravaConnected, syncStrava]);
+
+  const connectStrava = () => {
+    const s = stravaLoad();
+    if (!s.clientId || !s.clientSecret) { setStravaMsg("⚠ Enter your Client ID and Client Secret first."); return; }
+    const url = `https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(s.clientId)}&response_type=code&redirect_uri=${encodeURIComponent(stravaRedirectUri())}&approval_prompt=auto&scope=activity:read_all&state=liftlog-strava`;
+    window.location.href = url;
+  };
+  const usePastedCode = async () => {
+    try { setStravaBusy(true); await stravaExchangeCode(pasteCode); setPasteCode(""); setStrava(stravaLoad()); setStravaMsg("Strava connected."); await syncStrava(false); }
+    catch (e) { setStravaMsg(`⚠ ${e.message}`); }
+    finally { setStravaBusy(false); }
+  };
+  const disconnectStrava = () => {
+    const s = stravaLoad();
+    stravaSave({ clientId: s.clientId, clientSecret: s.clientSecret });
+    setStrava(stravaLoad()); setStravaMsg("Strava disconnected. Your logged runs stay.");
   };
 
   const deleteRun = async (id) => {
@@ -1138,7 +1318,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
           })}
         </div>
         <div style={{ fontSize: 10.5, color: C.muted, marginTop: 5, lineHeight: 1.4 }}>
-          🏃 Run days: <b style={{ color: C.amber }}>Mon</b> key (after Push) · <b style={{ color: C.blue }}>Thu</b> easy · <b style={{ color: C.green }}>Sun</b> long &amp; slow. No runs Tue/Wed/Fri/Sat.
+          🏃 <b style={{ color: C.blue }}>Mon</b> recovery jog (optional) · <b style={{ color: C.amber }}>Tue</b> intervals after Pull · <b style={{ color: C.blue }}>Thu</b> easy · <b style={{ color: C.green }}>Sun</b> long. No runs Wed/Fri/Sat.
         </div>
       </div>
     );
@@ -1165,7 +1345,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.5 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.7 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
@@ -1358,7 +1538,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
               <div><div style={{ fontSize: 22, fontWeight: 800 }}>{weekAgg.totalVolume.toLocaleString()}</div><div style={{ fontSize: 11, color: C.muted }}>kg volume</div></div>
               <div><div style={{ fontSize: 22, fontWeight: 800 }}>{weekAgg.totalSets}</div><div style={{ fontSize: 11, color: C.muted }}>sets</div></div>
               <div><div style={{ fontSize: 22, fontWeight: 800 }}>{weekAgg.sessionsCount}</div><div style={{ fontSize: 11, color: C.muted }}>sessions</div></div>
-              <div><div style={{ fontSize: 22, fontWeight: 800, color: C.blue }}>{runs.filter((r) => r.date >= currentWeekMonday && r.date <= currentWeekSunday).length}/3</div><div style={{ fontSize: 11, color: C.muted }}>runs</div></div>
+              <div><div style={{ fontSize: 22, fontWeight: 800, color: C.blue }}>{runs.filter((r) => r.date >= currentWeekMonday && r.date <= currentWeekSunday).length}/{RUN_SLOTS.length}</div><div style={{ fontSize: 11, color: C.muted }}>runs</div></div>
             </div>
             {Object.keys(weekAgg.perExercise).length > 0 && (
               <div className="mt-4">
@@ -1608,16 +1788,80 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
         <div className="px-5 pt-4 flex flex-col gap-4">
           {/* Goal */}
           <Card accent={C.blue}>
-            <Eyebrow color={C.blue}>Goal · {RUN_GOAL.label} · {fmtShort(RUN_GOAL.date)} 2027</Eyebrow>
-            <div className="flex gap-6">
-              <div><div style={{ fontSize: 20, fontWeight: 800 }}>{runWkIdx < 0 ? "–" : runPlanDone ? "Done" : `${runWeekNow.wk}/26`}</div><div style={{ fontSize: 11, color: C.muted }}>week</div></div>
-              <div><div style={{ fontSize: 20, fontWeight: 800 }}>{RUN_GOAL.pace}</div><div style={{ fontSize: 11, color: C.muted }}>race pace</div></div>
-              <div><div style={{ fontSize: 20, fontWeight: 800 }}>{runs.length}</div><div style={{ fontSize: 11, color: C.muted }}>runs logged</div></div>
-            </div>
+            <Eyebrow color={C.blue}>Goal · {RUN_GOAL.label} by {fmtShort(RUN_GOAL.date)} 2027 · stretch {RUN_STRETCH.label.replace("5K ", "")}</Eyebrow>
+            {(() => {
+              const plannedKm = runWkIdx >= 0 && !runPlanDone ? weekKm(runWeekNow) : 0;
+              const loggedKm = Math.round(runs.filter((r) => r.date >= currentWeekMonday && r.date <= currentWeekSunday).reduce((a, r) => a + (r.km || 0), 0) * 10) / 10;
+              const over = plannedKm > 0 && loggedKm > plannedKm * 1.1;
+              return (
+                <>
+                  <div className="flex gap-5">
+                    <div><div style={{ fontSize: 20, fontWeight: 800 }}>{runWkIdx < 0 ? "–" : runPlanDone ? "Done" : `${runWeekNow.wk}/${RUN_WEEKS.length}`}</div><div style={{ fontSize: 11, color: C.muted }}>week</div></div>
+                    <div><div style={{ fontSize: 20, fontWeight: 800 }}>{RUN_GOAL.pace}</div><div style={{ fontSize: 11, color: C.muted }}>goal pace</div></div>
+                    <div><div style={{ fontSize: 20, fontWeight: 800, color: over ? C.danger : C.text }}>{loggedKm}<span style={{ fontSize: 13, color: C.muted }}>/{plannedKm || "–"}</span></div><div style={{ fontSize: 11, color: C.muted }}>km this week</div></div>
+                  </div>
+                  {over && <div style={{ fontSize: 11.5, color: C.danger, fontWeight: 700, marginTop: 6 }}>⚠ Over this week's plan by more than 10%. Keep the rest of the week easy or skip a run.</div>}
+                </>
+              );
+            })()}
             <div style={{ fontSize: 11.5, color: C.muted, marginTop: 10, lineHeight: 1.5 }}>
-              Easy baseline {fmtShort(EASY_BASELINE.date)}: {EASY_BASELINE.km} km · {EASY_BASELINE.time} · {EASY_BASELINE.pace} · HR {EASY_BASELINE.hr}. First run back {fmtShort(RUN_BASELINE.date)}: {RUN_BASELINE.km} km · {RUN_BASELINE.pace}. Mon = key session after Push · Thu = easy · Sun = long &amp; slow.
+              Easy baseline {fmtShort(EASY_BASELINE.date)}: {EASY_BASELINE.km} km · {EASY_BASELINE.pace} · HR {EASY_BASELINE.hr}. 5K PR 43:11. Stretch pace {RUN_STRETCH.pace}.
             </div>
           </Card>
+
+          {/* Long-term roadmap + HR-140 trend */}
+          <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14, overflow: "hidden" }}>
+            <button onClick={() => setShowRoadmap(!showRoadmap)} className="w-full flex items-center justify-between" style={{ padding: "12px 16px" }}>
+              <div style={{ textAlign: "left" }}>
+                <div style={{ fontSize: 12.5, fontWeight: 800 }}>🗺 Long-term roadmap &amp; progress</div>
+                <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>Sub-33 (May) → sub-30 (Aug–Nov 2027) → 6:30 easy (2–3 yrs)</div>
+              </div>
+              {showRoadmap ? <ChevronUp size={16} color={C.muted} /> : <ChevronDown size={16} color={C.muted} />}
+            </button>
+            {showRoadmap && (
+              <div style={{ padding: "0 16px 14px" }}>
+                {RUN_ROADMAP.map((b, i) => (
+                  <div key={b.block} style={{ padding: "8px 0", borderTop: `1px solid ${C.cardBorder}` }}>
+                    <div className="flex items-center justify-between">
+                      <div style={{ fontSize: 12.5, fontWeight: 800, color: i === 0 ? C.amber : C.text }}>{b.block}{i === 0 ? " · NOW" : ""}</div>
+                      <div style={{ fontSize: 10.5, color: C.muted }}>{b.when}</div>
+                    </div>
+                    <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>{b.goal}</div>
+                    <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.45, marginTop: 2 }}>{b.detail}</div>
+                  </div>
+                ))}
+                <div style={{ borderTop: `1px solid ${C.cardBorder}`, paddingTop: 8, marginTop: 2 }}>
+                  <div style={{ fontSize: 11, color: C.muted, marginBottom: 4, fontWeight: 700 }}>CHECKPOINTS</div>
+                  {RUN_CHECKPOINTS.map(([when, what, target]) => (
+                    <div key={when} className="flex justify-between" style={{ fontSize: 11.5, padding: "2px 0", gap: 8 }}>
+                      <span style={{ color: C.muted, flexShrink: 0 }}>{when}</span>
+                      <span style={{ textAlign: "right" }}>{what}: <b>{target}</b></span>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ borderTop: `1px solid ${C.cardBorder}`, paddingTop: 8, marginTop: 8 }}>
+                  <div style={{ fontSize: 11, color: C.muted, marginBottom: 4, fontWeight: 700 }}>HR-140 PACE · YOUR PROGRESS NUMBER</div>
+                  {(() => {
+                    const checks = runs.filter((r) => r.type === "HR-140 check").slice().sort((a, b) => a.date.localeCompare(b.date));
+                    if (!checks.length) return <div style={{ fontSize: 11.5, color: C.muted }}>No checks yet. First one: Thursday of Week 3 (26 Nov).</div>;
+                    const first = checks[0].secs / checks[0].km;
+                    return checks.map((c, i) => {
+                      const pace = c.secs / c.km, diff = Math.round(first - pace);
+                      return (
+                        <div key={c.id} className="flex justify-between" style={{ fontSize: 12, padding: "2px 0" }}>
+                          <span style={{ color: C.muted }}>{fmtShort(c.date)}{c.hr ? ` · HR ${c.hr}` : ""}</span>
+                          <span><b>{fmtDuration(pace)}/km</b>{i > 0 && <span style={{ color: diff > 0 ? C.green : diff < 0 ? C.danger : C.muted, fontWeight: 700 }}> {diff > 0 ? `▼ ${fmtDuration(diff)} faster` : diff < 0 ? `▲ ${fmtDuration(-diff)} slower` : "same"}</span>}</span>
+                        </div>
+                      );
+                    });
+                  })()}
+                  <div style={{ fontSize: 11, color: C.muted, marginTop: 6, lineHeight: 1.6 }}>
+                    Targets: {HR140_TARGETS.map(([w, t]) => `${w} ${t}`).join(" · ")}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* This week */}
           {!runPlanDone && (
@@ -1625,6 +1869,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
               <div className="flex items-center justify-between" style={{ marginBottom: 6 }}>
                 <div style={{ fontSize: 14.5, fontWeight: 800 }}>
                   {runWkIdx < 0 ? "Starts Monday · Week 1" : `This week · Week ${runWeekNow.wk}`}
+                  <span style={{ fontSize: 11, color: C.muted, fontWeight: 600, marginLeft: 6 }}>~{weekKm(runWeekNow)} km</span>
                 </div>
                 <div style={{ fontSize: 10.5, color: C.muted }}>Phase {runWeekNow.ph} · {RUN_PHASES[runWeekNow.ph].name}</div>
               </div>
@@ -1636,7 +1881,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
                 return (
                   <div key={s.key} style={{ borderTop: `1px solid ${C.cardBorder}`, padding: "8px 0", background: isToday ? C.blueSoft : "transparent", margin: isToday ? "0 -8px" : 0, paddingLeft: isToday ? 8 : 0, paddingRight: isToday ? 8 : 0, borderRadius: isToday ? 6 : 0 }}>
                     <div className="flex items-center justify-between">
-                      <div style={{ fontSize: 10.5, color: C[s.color], fontWeight: 800, letterSpacing: "0.04em" }}>{s.label} · {s.tag.toUpperCase()}{isToday ? " · TODAY" : ""}</div>
+                      <div style={{ fontSize: 10.5, color: C[s.color], fontWeight: 800, letterSpacing: "0.04em" }}>{s.label} · {s.tag.toUpperCase()}{isToday ? " · TODAY" : ""}{runWeekNow[s.km] ? <span style={{ color: C.muted }}> · ~{runWeekNow[s.km]} km</span> : null}</div>
                       {done && <div style={{ fontSize: 11, color: C.green, fontWeight: 800 }}>✓ logged</div>}
                     </div>
                     <div style={{ fontSize: 12.5, lineHeight: 1.5, marginTop: 2, fontWeight: /TRIAL|ATTEMPT/.test(txt) ? 800 : 400 }}>{txt}</div>
@@ -1649,9 +1894,62 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
             </Card>
           )}
 
+          {/* Strava sync */}
+          <Card accent={stravaConnected ? C.green : C.amber}>
+            <div className="flex items-center justify-between">
+              <Eyebrow color={stravaConnected ? C.green : C.amber}>🔗 Strava sync {stravaConnected ? "· connected" : "· not connected"}</Eyebrow>
+              {stravaConnected && (
+                <button onClick={() => syncStrava(false)} disabled={stravaBusy} style={{ background: C.green, color: "#12151A", fontWeight: 800, fontSize: 12, borderRadius: 8, padding: "6px 12px", opacity: stravaBusy ? 0.6 : 1 }}>
+                  {stravaBusy ? "Syncing…" : "Sync now"}
+                </button>
+              )}
+            </div>
+            {stravaMsg && <div style={{ fontSize: 12, marginTop: 4, color: stravaMsg.startsWith("⚠") ? C.danger : C.green, fontWeight: 700 }}>{stravaMsg}</div>}
+            {stravaCode && (
+              <div style={{ marginTop: 8, background: C.amberSoft, borderRadius: 8, padding: "8px 10px", fontSize: 12, lineHeight: 1.5 }}>
+                <b>Almost done.</b> This opened in Safari, not your home-screen app. Copy this code, open Lift Log from your home screen → Run → Strava sync → paste it (within 10 min).
+                <div className="flex gap-2" style={{ marginTop: 6 }}>
+                  <input readOnly value={stravaCode} style={{ flex: 1, background: C.bg, border: `1px solid ${C.cardBorder}`, borderRadius: 6, padding: "6px 8px", color: C.text, fontSize: 12 }} />
+                  <button onClick={() => { navigator.clipboard && navigator.clipboard.writeText(stravaCode); setStravaMsg("Code copied."); }} style={{ background: C.amber, color: "#12151A", fontWeight: 800, fontSize: 12, borderRadius: 6, padding: "6px 10px" }}>Copy</button>
+                </div>
+              </div>
+            )}
+            {stravaConnected ? (
+              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4, lineHeight: 1.5 }}>
+                {strava.athlete ? `${strava.athlete} · ` : ""}Last sync: {strava.lastSync ? new Date(strava.lastSync).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "never"}.
+                Runs from COROS → Strava import here automatically when you open this tab. Walks are skipped. Session type comes from the day — change it in Run history if needed.
+                <button onClick={disconnectStrava} style={{ display: "block", marginTop: 6, color: C.muted, fontSize: 11, textDecoration: "underline" }}>Disconnect Strava</button>
+              </div>
+            ) : (
+              <div style={{ marginTop: 6 }}>
+                <button onClick={() => setShowStravaSetup(!showStravaSetup)} style={{ fontSize: 12, color: C.amber, fontWeight: 700 }}>{showStravaSetup ? "Hide setup ▲" : "Set up Strava (one time) ▼"}</button>
+                {showStravaSetup && (() => {
+                  const inp = { background: C.bg, border: `1px solid ${C.cardBorder}`, borderRadius: 8, padding: "8px 10px", fontSize: 13, color: C.text, width: "100%" };
+                  return (
+                    <div className="flex flex-col gap-2" style={{ marginTop: 8 }}>
+                      <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.55 }}>
+                        1. On strava.com (browser) → Settings → My API Application → create an app. Name: Lift Log · Category: Training · Website: {stravaRedirectUri()} · <b>Authorization Callback Domain: {window.location.hostname}</b><br />
+                        2. Paste the Client ID and Client Secret below. They're stored only on this phone — never in backups or GitHub.<br />
+                        3. Tap Connect and allow access (tick “View data about your activities”).
+                      </div>
+                      <input placeholder="Client ID" inputMode="numeric" defaultValue={strava.clientId || ""} onChange={(e) => { stravaSave({ ...stravaLoad(), clientId: e.target.value.trim() }); setStrava(stravaLoad()); }} style={inp} />
+                      <input placeholder="Client Secret" type="password" defaultValue={strava.clientSecret || ""} onChange={(e) => { stravaSave({ ...stravaLoad(), clientSecret: e.target.value.trim() }); setStrava(stravaLoad()); }} style={inp} />
+                      <button onClick={connectStrava} style={{ background: "#FC4C02", color: "#fff", fontWeight: 800, fontSize: 13, borderRadius: 8, padding: "10px 14px" }}>Connect with Strava</button>
+                      <div style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>Got a code from Safari instead? Paste it here:</div>
+                      <div className="flex gap-2">
+                        <input placeholder="Paste code" value={pasteCode} onChange={(e) => setPasteCode(e.target.value)} style={{ ...inp, flex: 1 }} />
+                        <button onClick={usePastedCode} disabled={!pasteCode || stravaBusy} style={{ background: C.amber, color: "#12151A", fontWeight: 800, fontSize: 12, borderRadius: 8, padding: "0 12px", opacity: !pasteCode || stravaBusy ? 0.5 : 1 }}>Use code</button>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+          </Card>
+
           {/* Log a run */}
           <Card accent={C.green}>
-            <Eyebrow color={C.green}>Log a run (copy from COROS)</Eyebrow>
+            <Eyebrow color={C.green}>Log a run manually (or let Strava do it)</Eyebrow>
             {runMsg && <div className="px-3 py-2 mb-2" style={{ background: C.greenSoft, border: `1px solid ${C.green}`, borderRadius: 8, fontSize: 12.5, color: "#B7E0C6" }}>{runMsg}</div>}
             {(() => {
               const inp = { background: C.bg, border: `1px solid ${C.cardBorder}`, borderRadius: 8, padding: "9px 10px", fontSize: 14, color: C.text, width: "100%" };
@@ -1695,14 +1993,20 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
           {/* Run history */}
           <div>
             <Eyebrow>Run history</Eyebrow>
-            {runs.length === 0 && <div style={{ fontSize: 12.5, color: C.muted }}>No runs logged yet. Your first one is Monday.</div>}
+            {runs.length === 0 && <div style={{ fontSize: 12.5, color: C.muted }}>No runs logged yet.</div>}
             <div className="flex flex-col gap-2">
               {runs.map((r) => {
                 const big = r.type === "Time trial";
                 return (
                   <div key={r.id} style={{ background: C.card, border: `1px solid ${big ? C.amber : C.cardBorder}`, borderRadius: 12, padding: "10px 14px" }}>
                     <div className="flex items-center justify-between">
-                      <div style={{ fontSize: 12.5, fontWeight: 700 }}>{fmtShort(r.date)} · <span style={{ color: big ? C.amber : C.muted, fontWeight: 600 }}>{r.type}</span></div>
+                      <div style={{ fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
+                        {fmtShort(r.date)}
+                        <select value={r.type} onChange={(e) => updateRunType(r.id, e.target.value)} style={{ background: "transparent", border: "none", color: big ? C.amber : C.muted, fontWeight: 600, fontSize: 12.5, padding: 0 }}>
+                          {(RUN_SESSION_TYPES.includes(r.type) ? RUN_SESSION_TYPES : [r.type, ...RUN_SESSION_TYPES]).map((t) => <option key={t} value={t}>{t}</option>)}
+                        </select>
+                        {r.stravaId && <span style={{ fontSize: 9.5, color: "#FC4C02", fontWeight: 800 }}>STRAVA</span>}
+                      </div>
                       <button onClick={() => deleteRun(r.id)} style={{ color: C.muted, padding: 2 }} aria-label="Delete run"><X size={12} /></button>
                     </div>
                     <div style={{ fontSize: 13, marginTop: 3 }}>
@@ -1711,8 +2015,8 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
                       {r.rpe ? <span style={{ color: C.muted }}> · effort {r.rpe}</span> : null}
                     </div>
                     {r.hr && EASY_TYPES.includes(r.type) && (
-                      <div style={{ fontSize: 11, marginTop: 3, fontWeight: 700, color: r.hr > 150 ? C.danger : C.green }}>
-                        {r.hr > 150 ? `⚠ Avg HR ${r.hr} — too fast for an easy day. Aim 120–145 next time.` : "✓ HR in the easy range — nice."}
+                      <div style={{ fontSize: 11, marginTop: 3, fontWeight: 700, color: r.hr > EASY_CAP[r.type] ? C.danger : C.green }}>
+                        {r.hr > EASY_CAP[r.type] ? `⚠ Avg HR ${r.hr} — too fast for ${r.type.split(" ")[0].toLowerCase()}. Keep it under ${EASY_CAP[r.type]}.` : "✓ HR in the easy range — nice."}
                       </div>
                     )}
                     {r.notes && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>{r.notes}</div>}
@@ -1734,7 +2038,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
             {showSpeedGuide && (
               <div style={{ padding: "0 16px 14px" }}>
                 <div style={{ fontSize: 12, lineHeight: 1.5, padding: "8px 10px", background: C.amberSoft, borderRadius: 8, marginBottom: 10 }}>
-                  <b>The one rule:</b> Monday is your one hard day. Thursday and Sunday are EASY — HR under 150, every time. Most beginners run every day too fast, stay tired, and never get quicker.
+                  <b>The one rule:</b> Tuesday is your one hard day. Monday is a slow recovery jog (HR under 140). Thursday and Sunday are EASY — HR under 150, every time. Most beginners run every day too fast, stay tired, and never get quicker.
                 </div>
                 {Object.entries(SPEED_GUIDE).map(([k, g]) => {
                   const ph = runWeekNow.ph, wk = runWeekNow.wk, col = C[g.color] || C.text;
@@ -1769,7 +2073,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
           {/* Rules */}
           <div style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: 14, overflow: "hidden" }}>
             <button onClick={() => setShowRunRules(!showRunRules)} className="w-full flex items-center justify-between" style={{ padding: "12px 16px" }}>
-              <div style={{ fontSize: 12.5, fontWeight: 800 }}>Beginner rules — read once</div>
+              <div style={{ fontSize: 12.5, fontWeight: 800 }}>The rules — read once</div>
               {showRunRules ? <ChevronUp size={16} color={C.muted} /> : <ChevronDown size={16} color={C.muted} />}
             </button>
             {showRunRules && (
@@ -1786,7 +2090,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
 
           {/* Full plan */}
           <div>
-            <Eyebrow>All 26 weeks</Eyebrow>
+            <Eyebrow>Block 1 · week by week</Eyebrow>
             <div className="flex flex-col gap-2">
               {RUN_WEEKS.map((w, i) => {
                 const startIso = (() => { const d = new Date(RUN_START + "T00:00:00"); d.setDate(d.getDate() + i * 7); return d.toISOString().slice(0, 10); })();
@@ -1799,16 +2103,16 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
                   <React.Fragment key={w.wk}>
                     {showPhase && (
                       <div style={{ fontSize: 11, color: C.amber, fontWeight: 800, marginTop: i === 0 ? 0 : 8, letterSpacing: "0.03em" }}>
-                        PHASE {w.ph} · {RUN_PHASES[w.ph].name.toUpperCase()}
+                        PHASE {w.ph} · {RUN_PHASES[w.ph].name.toUpperCase()} · {RUN_PHASES[w.ph].weeks.toUpperCase()}
                         <div style={{ fontSize: 11, color: C.muted, fontWeight: 400, letterSpacing: 0, marginTop: 1 }}>{RUN_PHASES[w.ph].note}</div>
                       </div>
                     )}
                     <div style={{ background: C.card, border: `1px solid ${accent}`, borderRadius: 12, overflow: "hidden", opacity: isPast && !isOpen ? 0.6 : 1 }}>
                       <button onClick={() => setOpenRunWeek(isOpen ? -1 : w.wk)} className="w-full flex items-center justify-between" style={{ padding: "10px 14px" }}>
                         <div style={{ fontSize: 13, fontWeight: 800, textAlign: "left" }}>
-                          Week {w.wk}
+                          Week {w.wk}<span style={{ fontSize: 11, color: C.muted, fontWeight: 600, marginLeft: 6 }}>~{weekKm(w)} km</span>
                           {isCurrent && <span style={{ marginLeft: 8, fontSize: 9.5, color: C.blue, fontWeight: 800 }}>THIS WEEK</span>}
-                          {w.tt && <span style={{ marginLeft: 8, fontSize: 9.5, color: C.amber, fontWeight: 800 }}>{w.wk === 26 ? "RACE" : "TIME TRIAL"}</span>}
+                          {w.tt && <span style={{ marginLeft: 8, fontSize: 9.5, color: C.amber, fontWeight: 800 }}>{w.wk === 26 ? "GOAL RUN" : "TIME TRIAL"}</span>}
                           {w.light && <span style={{ marginLeft: 8, fontSize: 9.5, color: C.green, fontWeight: 800 }}>LIGHT</span>}
                         </div>
                         <div className="flex items-center gap-2"><span style={{ fontSize: 11, color: C.muted }}>{fmtShort(startIso)}</span>{isOpen ? <ChevronUp size={14} color={C.muted} /> : <ChevronDown size={14} color={C.muted} />}</div>
@@ -1834,9 +2138,9 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
 
           {/* Pace cheat sheet */}
           <Card>
-            <Eyebrow>Pace cheat sheet · 6:00/km = sub-30</Eyebrow>
-            {[[420, "Mon reps wk 1–12"], [405, "Mon reps wk 1–12"], [390, "Tempo / reps"], [375, "Tempo"], [360, "Race pace"], [355, "Fast reps"], [345, "Fast reps"]].map(([p, use]) => (
-              <div key={p} className="flex items-center justify-between py-1.5" style={{ borderTop: `1px solid ${C.cardBorder}`, fontSize: 12.5, fontWeight: p === 360 ? 800 : 400, color: p === 360 ? C.amber : C.text }}>
+            <Eyebrow>Pace cheat sheet · 6:36 = sub-33 · 6:00 = sub-30</Eyebrow>
+            {[[420, "Tue reps wk 1–12 · tempo"], [405, "Tue reps wk 1–12"], [396, "GOAL · sub-33"], [390, "Reps wk 13+"], [375, "Fast reps"], [360, "STRETCH · sub-30"], [350, "Block 2 reps"]].map(([p, use]) => (
+              <div key={p} className="flex items-center justify-between py-1.5" style={{ borderTop: `1px solid ${C.cardBorder}`, fontSize: 12.5, fontWeight: p === 396 || p === 360 ? 800 : 400, color: p === 396 ? C.amber : p === 360 ? C.green : C.text }}>
                 <span style={{ width: 70 }}>{fmtDuration(p)}/km</span>
                 <span style={{ color: C.muted, flex: 1 }}>{use}</span>
                 <span>400 m {fmtDuration(p * 0.4)}</span>
