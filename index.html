@@ -597,6 +597,10 @@ const STOP_RULE = "STOP RULE: if your gait changes, your left side feels heavy o
 // ============================ HELPERS ============================
 
 function todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; } // local date (was UTC — early-morning PH logs landed on the previous day)
+// Local YYYY-MM-DD. Never use toISOString() for calendar dates: it converts to UTC, and in Manila (UTC+8)
+// local midnight is still the previous day in UTC — that shifted every week boundary back by a day.
+function localISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function addDaysISO(iso, n) { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return localISO(d); }
 function emptySetRow() { return { reps: "", weight: "" }; }
 
 function mondayOf(dateStr) {
@@ -605,12 +609,12 @@ function mondayOf(dateStr) {
   const diff = d.getDate() - day + (day === 0 ? -6 : 1);
   const monday = new Date(d);
   monday.setDate(diff);
-  return monday.toISOString().slice(0, 10);
+  return localISO(monday);
 }
 function sundayOf(mondayISO) {
   const d = new Date(mondayISO + "T00:00:00");
   d.setDate(d.getDate() + 6);
-  return d.toISOString().slice(0, 10);
+  return localISO(d);
 }
 function fmtShort(dateStr) {
   const d = new Date(dateStr + "T00:00:00");
@@ -627,6 +631,19 @@ function mealTotals(meal, mode) {
 }
 
 // ---- Weight trend chart: one series (amber solid + markers), one dashed reference line ----
+// Card + Eyebrow live OUTSIDE LiftLog on purpose. Defined inside, they became a new component type on
+// every render, so React re-mounted every input inside them on each keystroke and the keyboard closed.
+const Card = ({ children, accent, style }) => (
+  <div style={{ background: C.card, border: `1px solid ${accent || C.cardBorder}`, borderRadius: 14, padding: 16, ...style }}>
+    {children}
+  </div>
+);
+const Eyebrow = ({ children, color }) => (
+  <div style={{ fontSize: 11, color: color || C.muted, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>
+    {children}
+  </div>
+);
+
 function WeightChart({ data, target }) {
   if (!data || data.length < 2) return null;
   const W = 400, H = 150, PAD_L = 34, PAD_R = 14, PAD_T = 12, PAD_B = 22;
@@ -1283,16 +1300,6 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
     </button>
   );
 
-  const Card = ({ children, accent, style }) => (
-    <div style={{ background: C.card, border: `1px solid ${accent || C.cardBorder}`, borderRadius: 14, padding: 16, ...style }}>
-      {children}
-    </div>
-  );
-  const Eyebrow = ({ children, color }) => (
-    <div style={{ fontSize: 11, color: color || C.muted, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>
-      {children}
-    </div>
-  );
 
   const WeekStrip = ({ onPickLift }) => {
     const started = runWkIdx >= 0 && !runPlanDone;
@@ -1345,7 +1352,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.7 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.7.2 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
@@ -1793,13 +1800,17 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
               const plannedKm = runWkIdx >= 0 && !runPlanDone ? weekKm(runWeekNow) : 0;
               const loggedKm = Math.round(runs.filter((r) => r.date >= currentWeekMonday && r.date <= currentWeekSunday).reduce((a, r) => a + (r.km || 0), 0) * 10) / 10;
               const over = plannedKm > 0 && loggedKm > plannedKm * 1.1;
+              const lastMon = addDaysISO(currentWeekMonday, -7), lastSun = addDaysISO(currentWeekMonday, -1);
+              const lastKm = Math.round(runs.filter((r) => r.date >= lastMon && r.date <= lastSun).reduce((a, r) => a + (r.km || 0), 0) * 10) / 10;
+              const lastPlanned = runWkIdx >= 1 && runWkIdx - 1 < RUN_WEEKS.length ? weekKm(RUN_WEEKS[runWkIdx - 1]) : 0;
               return (
                 <>
                   <div className="flex gap-5">
                     <div><div style={{ fontSize: 20, fontWeight: 800 }}>{runWkIdx < 0 ? "–" : runPlanDone ? "Done" : `${runWeekNow.wk}/${RUN_WEEKS.length}`}</div><div style={{ fontSize: 11, color: C.muted }}>week</div></div>
                     <div><div style={{ fontSize: 20, fontWeight: 800 }}>{RUN_GOAL.pace}</div><div style={{ fontSize: 11, color: C.muted }}>goal pace</div></div>
-                    <div><div style={{ fontSize: 20, fontWeight: 800, color: over ? C.danger : C.text }}>{loggedKm}<span style={{ fontSize: 13, color: C.muted }}>/{plannedKm || "–"}</span></div><div style={{ fontSize: 11, color: C.muted }}>km this week</div></div>
+                    <div><div style={{ fontSize: 20, fontWeight: 800, color: over ? C.danger : C.text }}>{loggedKm}<span style={{ fontSize: 13, color: C.muted }}>/{plannedKm || "–"}</span></div><div style={{ fontSize: 11, color: C.muted }}>km this week (Mon–Sun)</div></div>
                   </div>
+                  <div style={{ fontSize: 11, color: C.muted, marginTop: 6 }}>Last week ({fmtShort(lastMon)}–{fmtShort(lastSun)}): <b style={{ color: C.text }}>{lastKm} km</b>{lastPlanned ? ` of ~${lastPlanned} planned` : ""}. Counter resets every Monday.</div>
                   {over && <div style={{ fontSize: 11.5, color: C.danger, fontWeight: 700, marginTop: 6 }}>⚠ Over this week's plan by more than 10%. Keep the rest of the week easy or skip a run.</div>}
                 </>
               );
@@ -2093,7 +2104,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
             <Eyebrow>Block 1 · week by week</Eyebrow>
             <div className="flex flex-col gap-2">
               {RUN_WEEKS.map((w, i) => {
-                const startIso = (() => { const d = new Date(RUN_START + "T00:00:00"); d.setDate(d.getDate() + i * 7); return d.toISOString().slice(0, 10); })();
+                const startIso = addDaysISO(RUN_START, i * 7);
                 const isCurrent = i === runWkIdx;
                 const isPast = runWkIdx > i;
                 const isOpen = openRunWeek === null ? isCurrent : openRunWeek === w.wk;
