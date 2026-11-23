@@ -98,7 +98,7 @@ const C = {
   dangerSoft: "#2A1D18",
 };
 
-// ============================ PLAN DATA (v8.6 PPLUL + long-term Run — 16 Nov 2026) ============================
+// ============================ PLAN DATA (v8.8 PPLUL + long-term Run — 23 Nov 2026 · Mon: Assisted Dips replace V-Bar Pushdown) ============================
 
 const RUN_DAY_INDEXES = []; // v8: no scheduled runs (race off) — use the Run day toggle manually if you do a long run
 const LEGACY_DAY_NAMES = { UpperA: "Upper A", LowerA: "Lower A", UpperB: "Upper B", LowerB: "Lower B" }; // pre-v8 sessions
@@ -253,10 +253,10 @@ const DAYS = {
         execution: "Full range of motion — the machine removes grip instability. Add weight once all 3 sets hit 10." },
       { name: "Pec Deck / Cable Fly", muscle: "Chest", target: "3×12–15", rest: "60 sec",
         execution: "Chest isolation with no grip or balance demand. Squeeze and hold 1 sec at peak contraction." },
-      { name: "V-Bar Pushdown (open palm)", muscle: "Triceps", target: "3×10–12", rest: "60 sec", isNew: true,
-        execution: "v8.2 — replaces the dip machine (not at your gym) and the overhead extensions (hard on the left hand). OPEN PALM: hands flat on top of the bar, thumbs beside your fingers, not wrapped. Push down through the heel of the hand — the cable keeps the bar pressed into your palms, so the left hand never squeezes. Elbows pinned to your sides, lock out fully, control back up to about 90°. V-bar or straight bar, whichever feels better on the wrists. Heavier than the rope. Add weight once all 3 sets hit 12." },
+      { name: "Assisted Dips", muscle: "Triceps · chest (lower), front delts", target: "3×8–10", rest: "90 sec", isNew: true,
+        execution: "v8.8 — replaces the V-Bar Pushdown as the heavy triceps move. Comes after the Pec Deck on purpose, so it isn't straight after a press. Neutral handles: push down through the palms rather than squeezing, so the left hand stays out of it. Body fairly upright for triceps focus, elbows tucked back, lower only to about 90° at the elbow (no deeper — protects the shoulders), then press to full lockout. Dips are two-arm, so watch that the left arm locks out at the same time as the right. Start with plenty of assistance; once all 3 sets hit 10, take a step of assistance off. If the left hand or wrist complains, go back to the V-bar pushdown." },
       { name: "Rope Tricep Pushdown", muscle: "Triceps", target: "3×12–15", rest: "60 sec",
-        execution: "Lighter finisher after the V-bar pushdown. The rope lets the wrists turn out at the bottom — spread it apart and squeeze. Elbows pinned to your sides." },
+        execution: "Lighter finisher after the dips. The rope lets the wrists turn out at the bottom — spread it apart and squeeze. Elbows pinned to your sides. Optional left-side check: do the last set single-arm, LEFT first, right matches." },
       { name: "Captain's Chair Leg Raise", muscle: "Core (lower abs) · hip flexors", target: "3×10–12", rest: "60 sec",
         execution: "Forearms on the pads — no grip or hanging needed. Once all 3 sets hit 12 with control, add a 2-second pause at the top before adding anything else." },
     ],
@@ -1352,7 +1352,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.7.2 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.8 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
