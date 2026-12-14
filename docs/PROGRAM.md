@@ -1,7 +1,7 @@
 # Program — current state (as of 14 Dec 2026, v8.9)
 
 > The Excel workbook in this repo stops at v8.2. Everything after that comes from chat decisions and the app's
-> git history, and is listed in the version log below. Items marked **(verify)** are still unconfirmed.
+> git history, and is listed in the version log below.
 > Note: the Lift Log app (`index.html`) is still at **v8.8** (23 Nov). The v8.9 deadlift change hasn't been made in the app yet.
 
 ## Goals
