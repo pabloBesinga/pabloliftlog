@@ -98,7 +98,7 @@ const C = {
   dangerSoft: "#2A1D18",
 };
 
-// ============================ PLAN DATA (v8.8 PPLUL + long-term Run — 23 Nov 2026 · Mon: Assisted Dips replace V-Bar Pushdown) ============================
+// ============================ PLAN DATA (v8.9 PPLUL + long-term Run — 12 Dec 2026 · Sat: Barbell Deadlift replaces Rack Pull) ============================
 
 const RUN_DAY_INDEXES = []; // v8: no scheduled runs (race off) — use the Run day toggle manually if you do a long run
 const LEGACY_DAY_NAMES = { UpperA: "Upper A", LowerA: "Lower A", UpperB: "Upper B", LowerB: "Lower B" }; // pre-v8 sessions
@@ -235,7 +235,7 @@ const STRETCHES = {
   butterfly: { name: "Butterfly Stretch", time: "30 sec", muscle: "Adductors (inner thigh)", how: "Sit on a mat, soles of your feet together, knees out to the sides. Sit tall and let the knees drop on their own. Don't push them down." },
   figure4: { name: "Seated Figure-4 Glute Stretch", time: "30 sec / side", muscle: "Glutes", how: "Sit tall on a bench, cross one ankle over the opposite knee, and lean forward slightly with a straight back until you feel it in the glute." },
   hipFlexor: { name: "Kneeling Hip Flexor Stretch", time: "30 sec / side", muscle: "Hip flexors · quads", how: "Kneel on one knee on a mat or pad, other foot forward. Squeeze the glute on the kneeling side and shift your hips slightly forward. Stay tall; don't lean back. Hand on a bench for balance." },
-  kneesToChest: { name: "Knees-to-Chest", time: "30 sec", muscle: "Lower back · glutes", how: "Lie on your back and pull both knees toward your chest, forearms hooked behind the knees instead of gripping. Relaxes the lower back after the RDL and rack pull." },
+  kneesToChest: { name: "Knees-to-Chest", time: "30 sec", muscle: "Lower back · glutes", how: "Lie on your back and pull both knees toward your chest, forearms hooked behind the knees instead of gripping. Relaxes the lower back after the RDL and deadlift." },
 };
 
 const DAYS = {
@@ -337,8 +337,8 @@ const DAYS = {
     exercises: [
       { name: "Romanian Deadlift (Smith, straps)", muscle: "Hamstrings · glutes, lower back", target: "4×6–8", rest: "2 min", key: true,
         execution: "Hinge, don't squat — push the hips back, soft knees, bar stays close. Add weight once ALL 4 sets hit 8." },
-      { name: "Rack Pull (below knee, straps)", muscle: "Back (traps, upper back) · glutes, hamstrings, lower back", target: "3×5–6", rest: "2–3 min",
-        execution: "Shortened range removes most of the grip stress while still loading the whole posterior chain heavy. Add weight once all 3 sets hit 6 with good form." },
+      { name: "Barbell Deadlift (straps)", muscle: "Back (traps, upper back) · glutes, hamstrings, lower back", target: "3×5–6", rest: "2–3 min",
+        execution: "v8.9 — replaces the Rack Pull: full range from the floor. Straps on so the left hand isn't the limiter. Bar over mid-foot, shins close, brace hard, push the floor away and keep the bar dragging up your legs. Reset each rep on the floor — no bouncing. First session: start lighter than your rack pull numbers and leave ~2 reps in reserve. Add weight once all 3 sets hit 6 with good form." },
       { name: "Hip Thrust Machine", muscle: "Glutes · hamstrings", target: "3×10–12", rest: "90 sec",
         execution: "Full hip extension, squeeze hard at the top." },
       { name: "Seated Leg Curl", muscle: "Hamstrings", target: "3×10–12", rest: "60 sec",
@@ -1352,7 +1352,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.8 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v8.9 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
