@@ -2,7 +2,7 @@
 
 > The Excel workbook in this repo stops at v8.2. Everything after that comes from chat decisions and the app's
 > git history, and is listed in the version log below. Items marked **(verify)** are still unconfirmed.
-> Note: `index.html` in this repo is at **v8.8** (23 Nov). The v8.9 deadlift change is not pushed yet.
+> Note: the Lift Log app (`index.html`) is still at **v8.8** (23 Nov). The v8.9 deadlift change hasn't been made in the app yet.
 
 ## Goals
 - Main: visible abs / lean to ~82–84 kg at ~12% body fat. **No deadline** (was year-end 2026).
@@ -68,7 +68,7 @@ RPE 7–8.
 
 **SAT — LOWER (~50 min)**
 1. Romanian Deadlift (Smith, straps) 4×6–8 — KEY LIFT
-2. **Barbell Deadlift** (v8.9; replaced Rack Pull — he likes deadlifts now) **(verify sets/reps; rack pull was 3×5–6)**
+2. **Barbell Deadlift (straps)** 3×5–6, 2–3 min (v8.9; replaced Rack Pull at the same sets/reps — he likes deadlifts now)
 3. Hip Thrust Machine 3×10–12
 4. Seated Leg Curl 3×10–12
 5. Weighted Step-Up 40–50 cm 3×8/leg, LEFT first
@@ -110,10 +110,9 @@ After the cut ends: eat at maintenance and focus on strength.
 - v8.7 (17 Nov) — Strava sync in the app: OAuth with his own Client ID/Secret, imports runs (Run, TrailRun,
   VirtualRun) into the run log. Tokens live in localStorage key `liftlog-strava` (never commit them).
 - v8.8 (23 Nov) — Mon V-bar pushdown → Assisted Dips. Lift Log updated, Excel not.
-- v8.9 (12 Dec) — Sat Rack Pull → Barbell Deadlift. Updated in his copy of the Lift Log, not yet pushed here; Excel not.
+- v8.9 (12 Dec) — Sat Rack Pull → Barbell Deadlift. Same 3×5–6, straps, 2–3 min. Not yet in the Lift Log app or Excel.
 
 ## Open items
-- Push the v8.9 app (Barbell Deadlift) to this repo; the deployed `index.html` is still v8.8 with Rack Pull.
-- Confirm sets/reps for the Sat barbell deadlift.
+- Update the Lift Log app to v8.9 (Sat Rack Pull → Barbell Deadlift; needs a history migration or a fresh entry).
 - Bring the Excel workbook up to v8.9 (newest copy here is v8.2, still with the old 2,300/2,570 nutrition).
 - Two copies of the v8.2 workbook are in the repo root; keep one.
