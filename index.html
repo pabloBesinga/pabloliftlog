@@ -98,7 +98,7 @@ const C = {
   dangerSoft: "#2A1D18",
 };
 
-// ============================ PLAN DATA (v9.0 PPLUL + Run — 14 Dec 2026 · Half marathon 4 Apr 2027 added to the run plan) ============================
+// ============================ PLAN DATA (v9.1 PPLUL + Run — 15 Dec 2026 · Half marathon 4 Apr 2027 · weeks 6–11 rebuilt after missed weeks 4–5) ============================
 
 const RUN_DAY_INDEXES = []; // v8: no scheduled runs (race off) — use the Run day toggle manually if you do a long run
 const LEGACY_DAY_NAMES = { UpperA: "Upper A", LowerA: "Lower A", UpperB: "Upper B", LowerB: "Lower B" }; // pre-v8 sessions
@@ -372,28 +372,28 @@ const RUN_SLOTS = [
 const RUN_PHASES = {
   1: { name: "Base", weeks: "Wk 1–10", note: "Easy volume by time, run/walk 4:1 → 6:1. Tuesday reps short and controlled at 6:30–7:00/km." },
   2: { name: "Half build", weeks: "Wk 11–14", note: "Half-marathon pace (8:30–8:45/km) appears. 5K time trial #1 on 31 Jan decides the half target." },
-  3: { name: "Half specific", weeks: "Wk 15–19", note: "Long runs up to 170 min with race-pace blocks. 10K time trial on 7 Mar sets race pace." },
+  3: { name: "Half specific", weeks: "Wk 15–19", note: "Long runs up to 160 min with race-pace blocks. 10K time trial on 7 Mar sets race pace." },
   4: { name: "Race + 5K", weeks: "Wk 20–26", note: "Taper, half marathon Sun 4 Apr, one recovery week, then 5K sharpening into the 9 May goal run." },
 };
 const RUN_WEEKS = [
   { wk: 1, ph: 1, mon: "Done: intervals Mon 9 Nov (old slot)", monKm: 3.9, tue: "—", tueKm: 0, thu: "Done: 5.16 km easy", thuKm: 5.16, sun: "Done: 14.85 km long", sunKm: 14.85, note: "First week back. 15 km long run done at HR 135." },
   { wk: 2, ph: 1, mon: "Done: intervals Mon 16 Nov (old slot)", monKm: 2.8, tue: "No session — intervals already done Monday", tueKm: 0, thu: "6 km easy", thuKm: 6, sun: "10 km long & slow (walk breaks OK)", sunKm: 10, note: "Switch-over week. From next week: Mon recovery, Tue intervals." },
   { wk: 3, ph: 1, mon: "3 km recovery jog", monKm: 3, tue: "8 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "11 km long & slow (walk breaks OK)", sunKm: 11, note: "HR-140 check #1 = your baseline. Log only the 3 km part, as 'HR-140 check'." },
-  { wk: 4, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4, thu: "5 km easy", thuKm: 5, sun: "9 km long & slow (walk breaks OK)", sunKm: 9, note: "Lighter week.", light: true },
-  { wk: 5, ph: 1, mon: "4 km recovery jog", monKm: 4, tue: "6 × 2 min @ 6:30–6:45/km, 2 min walk", tueKm: 5, thu: "7 km easy", thuKm: 7, sun: "12 km long & slow (walk breaks OK)", sunKm: 12 },
-  { wk: 6, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 3, tue: "5 × 3 min @ 6:45/km, 2 min walk", tueKm: 5.5, thu: "6 km easy + 4 strides", thuKm: 6, sun: "90 min long & slow, run/walk 4:1", sunKm: 8, note: "Half plan wk 1. Long runs are set by TIME; km is an estimate at ~11:30/km." },
-  { wk: 7, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 3, tue: "4 × 4 min @ 6:45/km, 2 min walk", tueKm: 6, thu: "6 km easy + 4 strides", thuKm: 6, sun: "100 min long & slow, run/walk 4:1", sunKm: 9, note: "Christmas week — any order is fine, keep Tue and Sun 2+ days apart." },
-  { wk: 8, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30/km, 2 min walk", tueKm: 4, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "75 min long & slow, run/walk 5:1", sunKm: 7, note: "Lighter week (New Year). HR-140 check #2.", light: true },
-  { wk: 9, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "6 × 3 min @ 6:30–6:45/km, 2 min walk", tueKm: 6, thu: "7 km easy + 4 strides", thuKm: 7, sun: "110 min long & slow, run/walk 5:1", sunKm: 10, note: "Long run: start by 5:30 am." },
-  { wk: 10, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "5 × 4 min @ 6:45/km, 2 min walk", tueKm: 6.5, thu: "7 km easy + 4 strides", thuKm: 7, sun: "120 min long & slow, run/walk 6:1", sunKm: 11, note: "Practise fuel: 30 g carbs at 60 and 90 min." },
-  { wk: 11, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 6 min @ 6:50/km, 2 min walk", tueKm: 6.5, thu: "7 km easy + 4 strides", thuKm: 7, sun: "130 min long, last 10 min @ 8:30–8:45/km", sunKm: 12, note: "First taste of half-marathon pace. Everything outside the pace block stays easy." },
+  { wk: 4, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4, thu: "5 km easy", thuKm: 5, sun: "9 km long & slow (walk breaks OK)", sunKm: 9, note: "Missed — easy runs only (~17 km logged), no intervals or long run.", light: true },
+  { wk: 5, ph: 1, mon: "4 km recovery jog", monKm: 4, tue: "6 × 2 min @ 6:30–6:45/km, 2 min walk", tueKm: 5, thu: "7 km easy", thuKm: 7, sun: "12 km long & slow (walk breaks OK)", sunKm: 12, note: "Missed — ~6 km logged. Week 6 restarts gently." },
+  { wk: 6, ph: 1, mon: "3 km recovery jog (optional)", monKm: 3, tue: "6 × 2 min @ 6:45/km, 2 min walk", tueKm: 4.5, thu: "5 km easy + 4 strides", thuKm: 5, sun: "75 min long & slow, run/walk 4:1", sunKm: 6.5, note: "Re-entry week after missing weeks 4–5. Do the sessions, not more." },
+  { wk: 7, ph: 1, mon: "3 km recovery jog (optional)", monKm: 3, tue: "5 × 3 min @ 6:45/km, 2 min walk", tueKm: 5.5, thu: "6 km easy + 4 strides", thuKm: 6, sun: "85 min long & slow, run/walk 4:1", sunKm: 7.5, note: "Christmas week — any order is fine, keep Tue and Sun 2+ days apart." },
+  { wk: 8, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30/km, 2 min walk", tueKm: 4, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "70 min long & slow, run/walk 5:1", sunKm: 6, note: "Lighter week (New Year). HR-140 check #2.", light: true },
+  { wk: 9, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 3, tue: "4 × 4 min @ 6:45/km, 2 min walk", tueKm: 6, thu: "6 km easy + 4 strides", thuKm: 6, sun: "100 min long & slow, run/walk 5:1", sunKm: 9, note: "Long run: start by 5:30 am." },
+  { wk: 10, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "6 × 3 min @ 6:30–6:45/km, 2 min walk", tueKm: 6, thu: "7 km easy + 4 strides", thuKm: 7, sun: "110 min long & slow, run/walk 6:1", sunKm: 10, note: "Practise fuel: 30 g carbs at 60 and 90 min." },
+  { wk: 11, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 6 min @ 6:50/km, 2 min walk", tueKm: 6.5, thu: "7 km easy + 4 strides", thuKm: 7, sun: "120 min long, last 10 min @ 8:30–8:45/km", sunKm: 11, note: "First taste of half-marathon pace. Everything outside the pace block stays easy." },
   { wk: 12, ph: 2, mon: "3 km recovery jog (optional)", monKm: 3, tue: "15 min easy + 4 × 15 s strides", tueKm: 3.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "5K TIME TRIAL #1", sunKm: 7, note: "Gate: ≤ 40:30 → sub-3:00 half still on. ≤ 36:00 → 5K goal on track. HR-140 check #3.", light: true, tt: true },
-  { wk: 13, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 2 km @ 8:30/km (half pace), 2 min walk", tueKm: 8, thu: "7 km easy + 4 strides", thuKm: 7, sun: "140 min long, last 20 min @ 8:30–8:45/km", sunKm: 13, note: "Sat: one heavy hinge only (deadlift OR RDL) from this week." },
-  { wk: 14, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "5 × 800 m @ 6:30/km, 2 min walk", tueKm: 6, thu: "8 km easy + 4 strides", thuKm: 8, sun: "150 min long & slow, run/walk 8:1", sunKm: 14, note: "Calories: move to ~2,300–2,400 kcal from this week." },
-  { wk: 15, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "2 × 15 min @ 8:30/km, 3 min walk", tueKm: 7, thu: "8 km easy + 4 strides", thuKm: 8, sun: "160 min long, middle 30 min @ 8:30–8:45/km", sunKm: 15 },
+  { wk: 13, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 2 km @ 8:30/km (half pace), 2 min walk", tueKm: 8, thu: "7 km easy + 4 strides", thuKm: 7, sun: "130 min long, last 20 min @ 8:30–8:45/km", sunKm: 12, note: "Sat: one heavy hinge only (deadlift OR RDL) from this week." },
+  { wk: 14, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "5 × 800 m @ 6:30/km, 2 min walk", tueKm: 6, thu: "8 km easy + 4 strides", thuKm: 8, sun: "140 min long & slow, run/walk 8:1", sunKm: 13, note: "Calories: move to ~2,300–2,400 kcal from this week." },
+  { wk: 15, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "2 × 15 min @ 8:30/km, 3 min walk", tueKm: 7, thu: "8 km easy + 4 strides", thuKm: 8, sun: "150 min long, middle 30 min @ 8:30–8:45/km", sunKm: 14 },
   { wk: 16, ph: 3, mon: "Rest (or walk)", monKm: 0, tue: "6 × 400 m @ 6:15/km, 2 min walk", tueKm: 4.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "100 min long & slow", sunKm: 10, note: "Lighter week. HR-140 check #4.", light: true },
   { wk: 17, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 2.5 km @ 8:30/km, 2 min walk", tueKm: 9, thu: "7 km easy + 4 strides", thuKm: 7, sun: "10K TIME TRIAL", sunKm: 12, note: "Gate: ≤ 1:21:30 → race for sub-3:00. 1:21:30–1:28 → race at 8:50–9:10/km. Slower → finish strong, run/walk.", tt: true },
-  { wk: 18, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "5 × 1 km @ 6:35/km, 2 min walk", tueKm: 7, thu: "8 km easy + 4 strides", thuKm: 8, sun: "170 min long (peak), middle 40 min @ race pace from the 10K TT", sunKm: 17, note: "Peak week. Full race-day kit, fuel and breakfast rehearsal." },
+  { wk: 18, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "5 × 1 km @ 6:35/km, 2 min walk", tueKm: 7, thu: "8 km easy + 4 strides", thuKm: 8, sun: "160 min long (peak), middle 40 min @ race pace from the 10K TT", sunKm: 16, note: "Peak week. Full race-day kit, fuel and breakfast rehearsal." },
   { wk: 19, ph: 3, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "2 × 20 min @ race pace, 3 min walk", tueKm: 8, thu: "7 km easy + 4 strides", thuKm: 7, sun: "120 min long, last 30 min @ race pace", sunKm: 12 },
   { wk: 20, ph: 4, mon: "3 km recovery jog (optional)", monKm: 3, tue: "4 × 1 km @ 6:35/km, 2 min walk", tueKm: 6, thu: "6 km easy + 4 strides", thuKm: 6, sun: "90 min easy", sunKm: 9, note: "Taper. No heavy hinge on Sat; Wed + Sat legs at 2 sets.", light: true },
   { wk: 21, ph: 4, mon: "Rest (or walk)", monKm: 0, tue: "20 min easy + 4 × 1 min @ race pace", tueKm: 4, thu: "20 min easy + 4 strides", thuKm: 3, sun: "HALF MARATHON — 21.1 km", sunKm: 21.1, note: "Sun 4 Apr. First 5 km 10–15 s/km slower than goal, drink at every station. No lifting Sat.", tt: true },
@@ -405,7 +405,7 @@ const RUN_WEEKS = [
 ];
 const weekKm = (w) => Math.round(((w.monKm || 0) + (w.tueKm || 0) + (w.thuKm || 0) + (w.sunKm || 0)) * 10) / 10;
 const RUN_ROADMAP = [
-  { block: "Block 1", when: "Nov 2026 – May 2027", goal: "Half marathon 4 Apr (under 3:20, stretch sub-3:00) · 5K under 33:00 on 9 May", detail: "4 runs/week, build to ~35 km. Long runs by time, up to 170 min. Tuesday reps at 5K pace plus half pace (8:30) blocks from week 13. 5K TT 31 Jan, 10K TT 7 Mar, half 4 Apr, 5K goal run 9 May." },
+  { block: "Block 1", when: "Nov 2026 – May 2027", goal: "Half marathon 4 Apr (under 3:20, stretch sub-3:00) · 5K under 33:00 on 9 May", detail: "4 runs/week, build to ~35 km. Long runs by time, up to 160 min. Tuesday reps at 5K pace plus half pace (8:30) blocks from week 13. 5K TT 31 Jan, 10K TT 7 Mar, half 4 Apr, 5K goal run 9 May." },
   { block: "Block 2", when: "May – Oct 2027", goal: "5K under 30:00", detail: "30–35 km/week. Tuesday reps move to 6:00 → 5:50/km. 5K time trial every 6–8 weeks. Likely sub-30 window: Aug–Nov 2027. Detailed weeks get built in May from your Block 1 results." },
   { block: "Block 3", when: "Nov 2027 onward", goal: "~25:00 5K · easy pace ~6:30/km", detail: "35–45 km/week, maybe a 5th run or a 10K. A 6:30 easy pace typically takes 2–3+ years of steady running." },
 ];
@@ -430,7 +430,7 @@ const RUN_RULES = [
   ["Monday = recovery", "Short, slow jog after Push, HR under 140. Optional. Legs heavy or sore from Sunday → walk it or skip it."],
   ["Easy means easy", "Thursday and Sunday: HR under 150 (aim 130–145). Full sentences. Walk breaks are fine."],
   ["Weekly km cap", "Stay within ~10% of the week's planned km. More is not better — a 15 km Sunday followed by hard reps on Monday is exactly the combo to avoid."],
-  ["Long run limits", "Set by TIME, not km: 90 min now, peak 170 min in week 18, every 4th week lighter. Easy (HR under 150) except the pace blocks written in the session. Over 90 min: 30–60 g carbs per hour. Cut it short if you get shin/calf pain or HR won't drop under 150 even walking. Start by 5:30 AM, bring water."],
+  ["Long run limits", "Set by TIME, not km: 75 min now, peak 160 min in week 18, every 4th week lighter. Easy (HR under 150) except the pace blocks written in the session. Over 90 min: 30–60 g carbs per hour. Cut it short if you get shin/calf pain or HR won't drop under 150 even walking. Start by 5:30 AM, bring water."],
   ["Wednesday legs", "If Tuesday's reps were hard, lift ~10% lighter on Wednesday."],
   ["HR-140 check", "About every 4 weeks on a Thursday: same flat route, early morning, 3 km continuous at HR ~140. That pace is your progress number — log just the 3 km part as 'HR-140 check'."],
   ["Pain rule", "Soreness is fine. Sharp or one-sided pain in shin, knee, foot or Achilles, or pain that worsens while running → stop, walk home, 2–3 days off running (lifting is fine), restart at the previous week."],
@@ -1359,7 +1359,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v9.0 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v9.1 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
