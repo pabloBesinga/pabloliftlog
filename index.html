@@ -98,7 +98,7 @@ const C = {
   dangerSoft: "#2A1D18",
 };
 
-// ============================ PLAN DATA (v9.2 PPLUL + Run — 15 Dec 2026 · Half marathon 4 Apr 2027 · plan restarted at week 4 on 14 Dec) ============================
+// ============================ PLAN DATA (v9.3 PPLUL + Run — 1 Jan 2027 · Fri: Single-Arm Pushdown replaces Rope Pushdown · week 7 Tue reps 6 × 2:30) ============================
 
 const RUN_DAY_INDEXES = []; // v8: no scheduled runs (race off) — use the Run day toggle manually if you do a long run
 const LEGACY_DAY_NAMES = { UpperA: "Upper A", LowerA: "Lower A", UpperB: "Upper B", LowerB: "Lower B" }; // pre-v8 sessions
@@ -327,9 +327,9 @@ const DAYS = {
       { name: "Rear Delt Fly Machine", muscle: "Shoulders (rear delts) · upper back", target: "2×15", rest: "60 sec (after pair)",
         execution: "Superset with the lateral raise (the raise gets a 3rd set on its own). Lighter than Tuesday — chase the squeeze, not the load." },
       { name: "Incline DB Curl or Cable Curl (LEFT first)", muscle: "Biceps (long head)", target: "3×10–12", rest: "60 sec (after pair)", isNew: true,
-        execution: "Now 3 sets. Superset with Rope Pushdown. LEFT ARM FIRST, match the right to whatever the left managed. Add weight once all 3 sets hit 12." },
-      { name: "Rope Tricep Pushdown", muscle: "Triceps", target: "2×12–15", rest: "60 sec (after pair)",
-        execution: "Superset with the curl (the curl gets a 3rd set on its own). Lighter than Monday — 2 sets to finish the arms." },
+        execution: "Now 3 sets. Superset with the Single-Arm Pushdown. LEFT ARM FIRST, match the right to whatever the left managed. Add weight once all 3 sets hit 12." },
+      { name: "Single-Arm Cable Pushdown (LEFT first)", muscle: "Triceps", target: "2×12–15 per side", rest: "60 sec (after pair)", isNew: true,
+        execution: "v9.3 — replaces Friday's Rope Pushdown (Monday keeps the rope). Superset with the curl (the curl gets a 3rd set on its own). LEFT FIRST, then the right matches the same weight and reps. Elbow pinned to your side, shoulders square. Straighten fully, hold 1 sec, take 2 sec to return. Use a strap or cuff if the left grip gives out before the triceps. Stop with 2–3 reps left. Add weight once both left sets hit 15." },
     ],
   },
   Lower: {
@@ -386,7 +386,7 @@ const RUN_WEEKS = [
   { wk: 4, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30–7:00/km, 2 min walk", tueKm: 4, thu: "5 km easy + 4 strides", thuKm: 5, sun: "70 min long & slow, run/walk 4:1", sunKm: 6, note: "Restart week (14 Dec) — repeats week 4. Do the sessions, not more." },
   { wk: 5, ph: 1, mon: "3 km recovery jog (optional)", monKm: 3, tue: "6 × 2 min @ 6:30–6:45/km, 2 min walk", tueKm: 4.5, thu: "6 km easy + 4 strides", thuKm: 6, sun: "80 min long & slow, run/walk 4:1", sunKm: 7, note: "Christmas week — any order is fine, keep Tue and Sun 2+ days apart." },
   { wk: 6, ph: 1, mon: "Rest (or walk)", monKm: 0, tue: "6 × 1:30 @ 6:30/km, 2 min walk", tueKm: 4, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "70 min long & slow, run/walk 5:1", sunKm: 6, note: "Lighter week (New Year). HR-140 check #2.", light: true },
-  { wk: 7, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 3, tue: "5 × 3 min @ 6:45/km, 2 min walk", tueKm: 5.5, thu: "6 km easy + 4 strides", thuKm: 6, sun: "95 min long & slow, run/walk 5:1", sunKm: 8.5, note: "Long run: start by 5:30 am." },
+  { wk: 7, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 3, tue: "6 × 2:30 @ 7:00/km for reps 1–2, then 6:45/km if HR stays under 170. Walk 2–3 min between reps, until HR ~130", tueKm: 5.5, thu: "6 km easy + 4 strides", thuKm: 6, sun: "95 min long & slow, run/walk 5:1", sunKm: 8.5, note: "Long run: start by 5:30 am." },
   { wk: 8, ph: 1, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "4 × 4 min @ 6:45/km, 2 min walk", tueKm: 6, thu: "7 km easy + 4 strides", thuKm: 7, sun: "105 min long & slow, run/walk 6:1", sunKm: 9.5, note: "Practise fuel: 30 g carbs at 60 and 90 min." },
   { wk: 9, ph: 2, mon: "3–4 km recovery jog (optional)", monKm: 4, tue: "3 × 6 min @ 6:50/km, 2 min walk", tueKm: 6.5, thu: "7 km easy + 4 strides", thuKm: 7, sun: "115 min long, last 10 min @ 8:30–8:45/km", sunKm: 10.5, note: "First taste of half-marathon pace. Everything outside the pace block stays easy." },
   { wk: 10, ph: 2, mon: "3 km recovery jog (optional)", monKm: 3, tue: "15 min easy + 4 × 15 s strides", tueKm: 3.5, thu: "HR-140 CHECK: 1 km easy, 3 km continuous at HR ~140, 1 km easy", thuKm: 5, sun: "5K TIME TRIAL #1", sunKm: 7, note: "Sun 31 Jan. Gate: ≤ 40:30 → sub-3:00 half still on. ≤ 36:00 → 5K goal on track. HR-140 check #3.", light: true, tt: true },
@@ -1361,7 +1361,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
       <div className="px-5 pt-6 pb-3" style={{ borderBottom: `1px solid ${C.cardBorder}` }}>
         <div className="flex items-baseline justify-between">
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>Lift Log</div>
-          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v9.2 · PPLUL + RUN</div>
+          <div style={{ fontSize: 10, color: C.amber, fontWeight: 700, letterSpacing: "0.04em" }}>PLAN v9.3 · PPLUL + RUN</div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 12 }}>
           {view === "log" ? "Log today's sets"
