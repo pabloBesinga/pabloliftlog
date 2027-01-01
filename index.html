@@ -238,6 +238,9 @@ const STRETCHES = {
   kneesToChest: { name: "Knees-to-Chest", time: "30 sec", muscle: "Lower back · glutes", how: "Lie on your back and pull both knees toward your chest, forearms hooked behind the knees instead of gripping. Relaxes the lower back after the RDL and deadlift." },
 };
 
+// Relabelled exercises: logs stay keyed by the original name, only the text on screen changes.
+const EXERCISE_LABELS = { "Seated Cable Row / Machine High Row (straps)": "Seated Cable Row" };
+
 const DAYS = {
   Push: {
     short: "Push",
@@ -313,8 +316,8 @@ const DAYS = {
     warmup: ["Band Pull-Apart 1×20", "Band Face Pull 1×15", "Band External Rotation 1×12/side"],
     cooldown: [STRETCHES.chest, STRETCHES.childsPose, STRETCHES.crossBody, STRETCHES.tricep],
     exercises: [
-      { name: "Seated Cable Row / Machine High Row (straps)", muscle: "Back (mid back, lats) · rear delts, biceps", target: "4×6–8", rest: "2 min", key: true,
-        execution: "Pick one machine and stick with it for the whole block. Retract the shoulder blades FIRST, then pull with the elbows. Chest up, no rocking. Add weight once ALL 4 sets hit 8. LAST SET STRAPLESS at ~60–70%, to grip failure — log it separately." },
+      { name: "Seated Cable Row / Machine High Row (straps)", display: EXERCISE_LABELS["Seated Cable Row / Machine High Row (straps)"], muscle: "Back (mid back, lats) · rear delts, biceps", target: "4×6–8", rest: "2 min", key: true,
+        execution: "Retract the shoulder blades FIRST, then pull with the elbows. Chest up, no rocking. Add weight once ALL 4 sets hit 8. LAST SET STRAPLESS at ~60–70%, to grip failure — log it separately." },
       { name: "Flat Machine Chest Press", display: "Smith Machine Bench Press (flat)", muscle: "Chest · front delts, triceps", target: "3×8–10", rest: "90 sec",
         execution: "Second chest day of the week, so keep it moderate. Bar resting in the heel of the palm, grip just wider than shoulders; watch that the bar stays level and the left side isn't lagging. Lower to mid-chest in 2 sec, press in 1. Set the safety stops just above chest height. Add weight once all 3 sets hit 10. (Logged under its old name so your history carries over.)" },
       { name: "Neutral-Grip Lat Pulldown (straps)", muscle: "Back (lats) · biceps, mid back", target: "3×10–12", rest: "90 sec", isNew: true,
@@ -1557,7 +1560,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
               <div className="mt-4">
                 {Object.entries(weekAgg.perExercise).map(([name, agg]) => (
                   <div key={name} className="flex items-center justify-between py-1.5" style={{ borderTop: `1px solid ${C.cardBorder}` }}>
-                    <div style={{ fontSize: 12.5 }}>{name}</div>
+                    <div style={{ fontSize: 12.5 }}>{EXERCISE_LABELS[name] || name}</div>
                     <div style={{ fontSize: 12, color: C.muted, whiteSpace: "nowrap", marginLeft: 8 }}>best {agg.bestWeight || "–"}kg · {agg.volume.toLocaleString()}kg</div>
                   </div>
                 ))}
@@ -1638,7 +1641,7 @@ After you have the real numbers, respond with ONLY a raw JSON object as your fin
                   <div className="px-4 pb-4">
                     {Object.entries(detail.entries).map(([name, rows]) => (
                       <div key={name} className="mb-2.5">
-                        <div style={{ fontSize: 13, fontWeight: 700 }}>{name}</div>
+                        <div style={{ fontSize: 13, fontWeight: 700 }}>{EXERCISE_LABELS[name] || name}</div>
                         <div style={{ fontSize: 12.5, color: C.muted }}>{rows.map((r) => `${r.reps || "–"}×${r.weight || "–"}kg`).join("  ·  ")}</div>
                       </div>
                     ))}
